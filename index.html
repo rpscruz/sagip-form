@@ -1,0 +1,2854 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UP-PGH S.A.G.I.P. Unit - HIV Testing (HTS Form 2021) | Q-374525</title>
+  <style>
+    /* =========================
+       BASE & DESK ENVIRONMENT
+    ========================= */
+    :root {
+      --up-maroon: #7b1113;
+      --up-maroon-dark: #5c0c0e;
+      --up-green: #014421;
+      --border-dark: #000000;
+      --border-mid: #374151;
+      --header-bg: #1f2937;
+      --subheader-bg: #e5e7eb;
+      --desk-bg: #e5e7eb;
+      --sheet-bg: #ffffff;
+      --error-red: #dc2626;
+      --error-bg: #fef2f2;
+      --warn-amber: #d97706;
+      --warn-bg: #fffbeb;
+      --valid-green: #16a34a;
+      --valid-bg: #f0fdf4;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--desk-bg);
+      font-family: Arial, Helvetica, sans-serif;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* =========================
+       STICKY TOOLBAR HEADER (NON-PRINT)
+    ========================= */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: linear-gradient(135deg, var(--up-maroon) 0%, var(--up-maroon-dark) 100%);
+      border-bottom: 3px solid var(--up-green);
+      color: #ffffff;
+      padding: 10px 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px 16px;
+      flex-wrap: wrap;
+      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.22);
+    }
+
+    .toolbar-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      min-width: 0;
+    }
+
+    .toolbar-title {
+      font-size: 14px;
+      font-weight: 800;
+      line-height: 1.25;
+      letter-spacing: 0.2px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .toolbar-title span {
+      font-size: 10.5px;
+      font-weight: 400;
+      color: rgba(255, 255, 255, 0.82);
+      margin-top: 1px;
+    }
+
+    .toolbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      background: rgba(255, 255, 255, 0.14);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.58);
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background: #ffffff;
+      color: var(--up-maroon-dark);
+      border-color: #ffffff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    .btn-primary:hover {
+      background: #f3f4f6;
+      border-color: #f3f4f6;
+    }
+
+    .btn-danger {
+      background: rgba(185, 28, 28, 0.88);
+      color: #ffffff;
+      border-color: rgba(254, 202, 202, 0.5);
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+      border-color: #fecaca;
+    }
+
+    /* Validation Status Pill & Dropdown */
+    .validation-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+    }
+
+    .val-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.42);
+      background: rgba(22, 163, 74, 0.34);
+      color: #ffffff;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .val-badge:hover {
+      filter: brightness(1.08);
+    }
+
+    .val-badge.has-errors {
+      background: #dc2626;
+      border-color: #fca5a5;
+    }
+
+    .val-badge.has-warnings {
+      background: #d97706;
+      border-color: #fde68a;
+    }
+
+    .val-dropdown {
+      display: none;
+      position: absolute;
+      top: calc(100% + 8px);
+      left: 0;
+      width: 320px;
+      max-width: calc(100vw - 24px);
+      background: #ffffff;
+      color: #111827;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      z-index: 1500;
+    }
+
+    .val-dropdown.open {
+      display: block;
+    }
+
+    .val-dropdown-header {
+      background: #f3f4f6;
+      border-bottom: 1px solid #e5e7eb;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: #1f2937;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    #valList {
+      max-height: 260px;
+      overflow-y: auto;
+    }
+
+    .val-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 7px;
+      padding: 7px 10px;
+      font-size: 11.5px;
+      line-height: 1.3;
+      border-bottom: 1px solid #f3f4f6;
+      cursor: pointer;
+      color: #1f2937;
+    }
+
+    .val-item:hover {
+      background: #f9fafb;
+    }
+
+    .val-item:last-child {
+      border-bottom: none;
+    }
+
+    .val-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      margin-top: 4px;
+      flex-shrink: 0;
+    }
+
+    .val-dot.error {
+      background: var(--error-red);
+    }
+
+    .val-dot.warning {
+      background: var(--warn-amber);
+    }
+
+    .val-empty {
+      padding: 12px 10px;
+      font-size: 11.5px;
+      color: #4b5563;
+      text-align: center;
+    }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: #111827;
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      line-height: 1.35;
+      padding: 9px 16px;
+      border-radius: 8px;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 3000;
+      max-width: calc(100vw - 24px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* =========================
+       PAPER SHEETS (US LETTER 8.5" x 11")
+    ========================= */
+    .workspace {
+      padding: 16px 10px 36px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .sheet-tag {
+      width: 8.5in;
+      font-size: 10px;
+      font-weight: 700;
+      color: #4b5563;
+      letter-spacing: 0.4px;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding: 0 2px;
+    }
+
+    .sheet {
+      width: 8.5in;
+      height: 11in;
+      min-height: 11in;
+      max-height: 11in;
+      background: var(--sheet-bg);
+      padding: 0.22in 0.28in;
+      box-sizing: border-box;
+      overflow: hidden;
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.14);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.4pt;
+      line-height: 1.22;
+      color: #000000;
+    }
+
+    .sheet-content {
+      flex: 1 1 auto;
+      min-height: 0;
+    }
+
+    /* =========================
+       FORM TABLES & TYPOGRAPHY
+    ========================= */
+    .form-table {
+      width: 100%;
+      border-collapse: collapse;
+      border: 0.75pt solid var(--border-dark);
+      margin-bottom: 2.2pt;
+    }
+
+    .form-table th,
+    .form-table td {
+      border: 0.75pt solid var(--border-dark);
+      padding: 1.5pt 3.5pt;
+      vertical-align: top;
+    }
+
+    .form-table.compact-table th,
+    .form-table.compact-table td {
+      padding: 1pt 3pt;
+      vertical-align: middle;
+    }
+
+    .sec-bar {
+      background: var(--header-bg);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 7.2pt;
+      line-height: 1.15;
+      text-transform: uppercase;
+      letter-spacing: 0.25pt;
+      padding: 1.6pt 4.5pt;
+      border: 0.75pt solid var(--border-dark);
+      border-bottom: none;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .sec-bar.light {
+      background: var(--subheader-bg);
+      color: #000000;
+    }
+
+    .sec-bar.center {
+      justify-content: center;
+      text-align: center;
+    }
+
+    .banner-row {
+      display: flex;
+      align-items: stretch;
+      justify-content: space-between;
+      border: 1.2pt solid var(--border-dark);
+      margin-bottom: 2.2pt;
+    }
+
+    .banner-title {
+      flex: 1;
+      font-size: 11pt;
+      font-weight: 900;
+      line-height: 1.1;
+      letter-spacing: 0.6pt;
+      padding: 2.2pt 6pt;
+      display: flex;
+      align-items: center;
+      background: #ffffff;
+    }
+
+    .banner-badge {
+      background: #000000;
+      color: #ffffff;
+      font-size: 11pt;
+      font-weight: 900;
+      line-height: 1.1;
+      padding: 2.2pt 10pt;
+      display: flex;
+      align-items: center;
+      letter-spacing: 0.8pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    /* Header Block */
+    .form-code-strip {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 5.9pt;
+      line-height: 1.15;
+      color: #1f2937;
+      padding-bottom: 1.5pt;
+      margin-bottom: 2pt;
+      border-bottom: 0.6pt solid #9ca3af;
+    }
+
+    .pgh-header {
+      display: grid;
+      grid-template-columns: 126pt 1fr 126pt;
+      align-items: center;
+      gap: 6pt;
+      margin-bottom: 3pt;
+      border-bottom: 1.5pt solid var(--border-dark);
+      padding-bottom: 3.5pt;
+    }
+
+    .pgh-logo-box {
+      width: 72pt;
+      height: 50pt;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+    }
+
+    .pgh-logo-box img {
+      max-width: 70pt;
+      max-height: 48pt;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+    }
+
+    .pgh-logo-box svg {
+      width: 48pt;
+      height: 48pt;
+      object-fit: contain;
+    }
+
+    .pgh-title-block {
+      text-align: center;
+      line-height: 1.16;
+    }
+
+    .pgh-title-block .hosp {
+      font-size: 9.8pt;
+      font-weight: 900;
+      letter-spacing: 0.25pt;
+    }
+
+    .pgh-title-block .sub {
+      font-size: 6.6pt;
+      font-style: italic;
+    }
+
+    .pgh-title-block .dept {
+      font-size: 7.3pt;
+      font-weight: 700;
+      margin-top: 1.5pt;
+    }
+
+    .pgh-title-block .unit {
+      font-size: 6.5pt;
+      font-weight: 600;
+    }
+
+    .pgh-meta-box {
+      width: 100%;
+      border: 0.75pt solid var(--border-dark);
+      font-size: 6.0pt;
+      line-height: 1.18;
+    }
+
+    .pgh-meta-row {
+      padding: 1.2pt 3.5pt;
+      border-bottom: 0.75pt solid var(--border-dark);
+      display: flex;
+      justify-content: center;
+      text-align: center;
+      font-size: 5.7pt;
+      font-weight: 700;
+    }
+
+    .pgh-meta-row:last-child {
+      border-bottom: none;
+    }
+
+    .case-no-box {
+      background: #f3f4f6;
+      padding: 3pt 4.5pt;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8pt;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .case-no-box label {
+      font-size: 6.1pt;
+      font-weight: 900;
+      letter-spacing: 0.25pt;
+      text-align: center;
+    }
+
+    .case-no-input {
+      width: 100%;
+      height: 16pt !important;
+      font-size: 9.8pt !important;
+      font-weight: 900 !important;
+      letter-spacing: 1.8pt;
+      text-align: center;
+      border: 0.75pt solid #000000 !important;
+      background: #ffffff !important;
+      padding: 1pt 3pt !important;
+    }
+
+    /* =========================
+       FORM CONTROLS & INPUTS
+    ========================= */
+    .fld-label {
+      font-size: 6.6pt;
+      font-weight: 700;
+      line-height: 1.15;
+      color: #000000;
+      display: block;
+      margin-bottom: 1pt;
+    }
+
+    .fld-num {
+      display: inline-block;
+      background: #000000;
+      color: #ffffff;
+      font-size: 6.0pt;
+      font-weight: 700;
+      line-height: 1.1;
+      padding: 0.3pt 2.5pt;
+      margin-right: 2.5pt;
+      border-radius: 0.8pt;
+      vertical-align: middle;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      font-family: Arial, Helvetica, sans-serif;
+      font-size: 7.0pt;
+      line-height: 1.15;
+      color: #000000;
+      background: #f8fafc;
+      border: 0.6pt solid #9ca3af;
+      border-radius: 1.2pt;
+      padding: 0.8pt 2.5pt;
+      height: 13.5pt;
+      width: 100%;
+      outline: none;
+      transition: border-color 0.15s, background-color 0.15s;
+    }
+
+    .compact-table input[type="text"] {
+      height: 12pt;
+      font-size: 6.8pt;
+      padding: 0.4pt 2pt;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--up-maroon);
+      background: #ffffff;
+      box-shadow: 0 0 0 1px rgba(123, 17, 19, 0.25);
+    }
+
+    input[disabled],
+    select[disabled],
+    textarea[disabled] {
+      background: #e5e7eb !important;
+      color: #6b7280 !important;
+      border-color: #d1d5db !important;
+      cursor: not-allowed;
+    }
+
+    input[readonly] {
+      background: #f3f4f6;
+      font-weight: 700;
+    }
+
+    .uppercase {
+      text-transform: uppercase;
+    }
+
+    /* Inline compact inputs */
+    .inline-input {
+      width: auto !important;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .w-xs { width: 32pt !important; }
+    .w-sm { width: 52pt !important; }
+    .w-md { width: 82pt !important; }
+    .w-lg { width: 124pt !important; }
+
+    /* Custom Crisp Printable Checkboxes (Pure CSS Vector Checkmark) */
+    .cb-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 2pt 6pt;
+      align-items: center;
+    }
+
+    .cb-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 2.5pt;
+      font-size: 6.8pt;
+      cursor: pointer;
+      user-select: none;
+      line-height: 1.15;
+    }
+
+    input[type="checkbox"] {
+      appearance: none;
+      -webkit-appearance: none;
+      width: 8.2pt;
+      height: 8.2pt;
+      min-width: 8.2pt;
+      border: 0.85pt solid #000000;
+      background: #ffffff;
+      border-radius: 0.6pt;
+      margin: 0;
+      cursor: pointer;
+      position: relative;
+      display: inline-block;
+      vertical-align: middle;
+      flex-shrink: 0;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    input[type="checkbox"]:checked::after {
+      content: "";
+      position: absolute;
+      left: 1.9pt;
+      top: 0.35pt;
+      width: 2.4pt;
+      height: 4.8pt;
+      border-right: 1.35pt solid #000000;
+      border-bottom: 1.35pt solid #000000;
+      transform: rotate(42deg);
+    }
+
+    input[type="checkbox"]:disabled {
+      border-color: #9ca3af;
+      background: #e5e7eb;
+      cursor: not-allowed;
+    }
+
+    /* Validation States (Screen Only) */
+    .is-invalid {
+      border: 1.5px solid var(--error-red) !important;
+      background-color: var(--error-bg) !important;
+    }
+
+    .is-warning {
+      border: 1.5px solid var(--warn-amber) !important;
+      background-color: var(--warn-bg) !important;
+    }
+
+    .is-valid {
+      border-color: var(--valid-green) !important;
+      background-color: var(--valid-bg) !important;
+    }
+
+    .group-invalid {
+      outline: 1.5px solid var(--error-red);
+      outline-offset: 1px;
+      background-color: var(--error-bg);
+      border-radius: 2px;
+    }
+
+    .highlight-pulse {
+      animation: pulseField 1.2s ease-out 2;
+    }
+
+    @keyframes pulseField {
+      0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.7); }
+      70% { box-shadow: 0 0 0 6px rgba(220, 38, 38, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
+    }
+
+    /* Signature Preview */
+    .sig-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 3pt;
+    }
+
+    .sig-preview-img {
+      max-height: 18pt;
+      max-width: 120pt;
+      display: none;
+      margin: 0 auto 1pt;
+    }
+
+    .sig-btn {
+      font-size: 6.5pt;
+      height: 13.5pt;
+      padding: 0 4pt;
+      background: #f3f4f6;
+      border: 0.6pt solid #9ca3af;
+      border-radius: 2pt;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .sig-btn:hover {
+      background: #e5e7eb;
+    }
+
+    /* Sheet Footer */
+    .sheet-footer {
+      flex: 0 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 6.8pt;
+      font-weight: 700;
+      line-height: 1.1;
+      border-top: 1pt solid var(--border-dark);
+      padding-top: 2pt;
+      margin-top: 3pt;
+      color: #000000;
+    }
+
+    /* Flex helpers */
+    .flex-row {
+      display: flex;
+      gap: 3pt;
+      align-items: center;
+    }
+
+    .flex-1 { flex: 1; }
+    .flex-2 { flex: 2; }
+    .mt-2 { margin-top: 2pt; }
+    .mb-2 { margin-bottom: 2pt; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .text-muted { color: #374151; font-size: 5.9pt; line-height: 1.12; }
+
+    /* =========================
+       MODALS
+    ========================= */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.55);
+      z-index: 2500;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: #ffffff;
+      border-radius: 10px;
+      width: 100%;
+      max-width: 440px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      background: var(--up-maroon);
+      color: #ffffff;
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .modal-body {
+      padding: 14px;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #1f2937;
+    }
+
+    .modal-footer {
+      padding: 10px 14px;
+      background: #f9fafb;
+      border-top: 1px solid #e5e7eb;
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+
+    .sig-canvas-wrap {
+      border: 1.5px dashed #9ca3af;
+      border-radius: 6px;
+      background: #fafafa;
+      margin-top: 6px;
+    }
+
+    #sigCanvas {
+      display: block;
+      width: 100%;
+      height: 140px;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* =========================
+       RESPONSIVE SCREEN VIEW
+    ========================= */
+    @media screen and (max-width: 860px) {
+      .toolbar {
+        padding: 10px 12px;
+      }
+      .toolbar-title {
+        font-size: 13px;
+      }
+      .btn {
+        font-size: 11px;
+        padding: 6px 10px;
+      }
+      .workspace {
+        padding: 10px 4px 30px;
+        align-items: flex-start;
+        overflow-x: auto;
+      }
+      .sheet,
+      .sheet-tag {
+        margin: 0 auto;
+      }
+    }
+
+    /* =========================
+       EXACT 2 BACK-TO-BACK PAGES PRINT / PDF
+    ========================= */
+    @page {
+      size: letter portrait;
+      margin: 0;
+    }
+
+    @media print {
+      html, body {
+        width: 8.5in !important;
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      form#htsForm {
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+
+      .no-print,
+      .toolbar,
+      .toast,
+      .modal-backdrop,
+      .val-dropdown,
+      .val-badge,
+      .sheet-tag {
+        display: none !important;
+      }
+
+      .workspace {
+        padding: 0 !important;
+        margin: 0 !important;
+        gap: 0 !important;
+        display: block !important;
+        background: transparent !important;
+        font-size: 0 !important;
+        line-height: 0 !important;
+      }
+
+      .sheet {
+        width: 8.5in !important;
+        height: 11in !important;
+        min-height: 11in !important;
+        max-height: 11in !important;
+        padding: 0.22in 0.28in !important;
+        margin: 0 !important;
+        box-sizing: border-box !important;
+        box-shadow: none !important;
+        border: none !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        font-size: 7.4pt !important;
+        line-height: 1.22 !important;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+
+      .sheet-page-1 {
+        break-after: page !important;
+        page-break-after: always !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      .sheet-page-2 {
+        break-after: avoid !important;
+        page-break-after: avoid !important;
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+
+      /* Clean printed form fields without browser chrome */
+      input[type="text"],
+      input[type="email"],
+      input[type="tel"],
+      input[type="number"],
+      input[type="date"],
+      select,
+      textarea {
+        background: transparent !important;
+        border: none !important;
+        border-bottom: 0.6pt solid #000000 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        color: #000000 !important;
+        padding: 0 2pt !important;
+        appearance: none !important;
+        -webkit-appearance: none !important;
+        -moz-appearance: none !important;
+        background-image: none !important;
+      }
+
+      input[type="date"]::-webkit-calendar-picker-indicator,
+      input[type="date"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-inner-spin-button,
+      input[type="number"]::-webkit-outer-spin-button {
+        display: none !important;
+        -webkit-appearance: none !important;
+        margin: 0 !important;
+      }
+
+      input[type="number"] {
+        -moz-appearance: textfield !important;
+      }
+
+      select::-ms-expand {
+        display: none !important;
+      }
+
+      /* Hide ghost placeholders for empty dates/selects in PDF */
+      input[type="date"].date-empty::-webkit-datetime-edit,
+      input[type="date"].date-empty::-webkit-datetime-edit-text,
+      input[type="date"].date-empty::-webkit-datetime-edit-month-field,
+      input[type="date"].date-empty::-webkit-datetime-edit-day-field,
+      input[type="date"].date-empty::-webkit-datetime-edit-year-field,
+      select.select-empty {
+        color: transparent !important;
+      }
+
+      .case-no-input {
+        border: 0.75pt solid #000000 !important;
+        background: #ffffff !important;
+      }
+
+      input::placeholder,
+      textarea::placeholder {
+        color: transparent !important;
+      }
+
+      /* Hide validation styling on print */
+      .is-invalid,
+      .is-warning,
+      .is-valid,
+      .group-invalid {
+        border-color: #000000 !important;
+        background-color: transparent !important;
+        outline: none !important;
+      }
+
+      input[type="checkbox"]:disabled {
+        background: #ffffff !important;
+        border-color: #000000 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- =========================
+       STICKY NON-PRINT TOOLBAR
+  ========================= -->
+  <div class="toolbar no-print">
+    <div class="toolbar-left">
+      <div class="toolbar-title">
+        UP-PGH S.A.G.I.P. Unit — HIV Testing (HTS Form 2021)
+        <span>PGH Form No. Q-374525 | REV. 00; EFF. 11 January 2022 • US Letter 8.5" × 11" (2 Pages Back-to-Back)</span>
+      </div>
+
+      <!-- Validation Issues Dropdown -->
+      <div class="validation-wrap">
+        <button type="button" class="val-badge" id="valBadge" aria-expanded="false">
+          <span id="valBadgeText">Ready</span> ▾
+        </button>
+        <div class="val-dropdown" id="valDropdown">
+          <div class="val-dropdown-header">
+            <span>Validation Issues</span>
+            <span id="valSummaryCount">0</span>
+          </div>
+          <div id="valList">
+            <div class="val-empty">Click "Validate Form" to check all fields.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="toolbar-actions">
+      <button type="button" class="btn" id="btnValidate" title="Run full form validation">✔ Validate Form</button>
+      <button type="button" class="btn btn-primary" id="btnPrint" title="Print or Save as 2-Page PDF">🖨 Print / Download PDF</button>
+      <button type="button" class="btn btn-danger" id="btnClear" title="Clear all form fields">✕ Clear Form</button>
+    </div>
+  </div>
+
+  <!-- =========================
+       SHARED DATALISTS (DROPDOWNS)
+  ========================= -->
+  <datalist id="phProvinces">
+    <option value="Metro Manila (NCR)"></option>
+    <option value="Cavite"></option>
+    <option value="Laguna"></option>
+    <option value="Batangas"></option>
+    <option value="Rizal"></option>
+    <option value="Bulacan"></option>
+    <option value="Pampanga"></option>
+    <option value="Nueva Ecija"></option>
+    <option value="Pangasinan"></option>
+    <option value="Cebu"></option>
+    <option value="Iloilo"></option>
+    <option value="Negros Occidental"></option>
+    <option value="Davao del Sur"></option>
+    <option value="Misamis Oriental"></option>
+    <option value="Zamboanga del Sur"></option>
+    <option value="Benguet"></option>
+    <option value="Albay"></option>
+    <option value="Camarines Sur"></option>
+    <option value="Leyte"></option>
+    <option value="Palawan"></option>
+  </datalist>
+
+  <datalist id="phCities">
+    <option value="Manila"></option>
+    <option value="Quezon City"></option>
+    <option value="Makati"></option>
+    <option value="Taguig"></option>
+    <option value="Pasig"></option>
+    <option value="Pasay"></option>
+    <option value="Parañaque"></option>
+    <option value="Mandaluyong"></option>
+    <option value="Caloocan"></option>
+    <option value="Marikina"></option>
+    <option value="Las Piñas"></option>
+    <option value="Muntinlupa"></option>
+    <option value="Valenzuela"></option>
+    <option value="Malabon"></option>
+    <option value="Navotas"></option>
+    <option value="San Juan"></option>
+    <option value="Pateros"></option>
+    <option value="Antipolo"></option>
+    <option value="Bacoor"></option>
+    <option value="Dasmariñas"></option>
+    <option value="Cebu City"></option>
+    <option value="Davao City"></option>
+    <option value="Iloilo City"></option>
+    <option value="Baguio City"></option>
+    <option value="Cagayan de Oro"></option>
+  </datalist>
+
+  <datalist id="countryList">
+    <option value="Saudi Arabia"></option>
+    <option value="United Arab Emirates"></option>
+    <option value="Qatar"></option>
+    <option value="Kuwait"></option>
+    <option value="Singapore"></option>
+    <option value="Hong Kong"></option>
+    <option value="Taiwan"></option>
+    <option value="Japan"></option>
+    <option value="South Korea"></option>
+    <option value="United States"></option>
+    <option value="Canada"></option>
+    <option value="United Kingdom"></option>
+    <option value="Australia"></option>
+    <option value="Italy"></option>
+    <option value="Germany"></option>
+  </datalist>
+
+  <datalist id="testKitBrands">
+    <option value="Determine HIV-1/2"></option>
+    <option value="SD Bioline HIV-1/2"></option>
+    <option value="ABON HIV 1/2/O"></option>
+    <option value="Alere HIV Combo"></option>
+    <option value="OraQuick HIV Self-Test"></option>
+    <option value="Insti HIV-1/HIV-2"></option>
+  </datalist>
+
+  <!-- =========================
+       MAIN FORM WORKSPACE
+  ========================= -->
+  <form id="htsForm" novalidate autocomplete="off">
+    <div class="workspace">
+
+      <div class="sheet-tag no-print">
+        <span>Page 1 of 2 — Front Side</span>
+        <span>US Letter (8.5" × 11")</span>
+      </div>
+
+      <!-- ================================================================
+           PAGE 1
+      ================================================================ -->
+      <section class="sheet sheet-page-1" id="page1">
+        <div class="sheet-content">
+
+          <!-- HEADER -->
+          <div class="form-code-strip">
+            <span>PHIC-Accredited Health Care Provider &nbsp;•&nbsp; ISO 9001:2008 Certified</span>
+            <span><strong>PGH Form No. Q-374525</strong> &nbsp;|&nbsp; REV. 00; EFF. 11 January 2022</span>
+          </div>
+          <div class="pgh-header">
+            <div class="pgh-logo-box" title="UP-PGH Official Seal">
+              <!-- Official UP-PGH Logo loaded directly from Wikimedia Commons -->
+              <img id="pghLogoImg1" class="pgh-logo-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/UP_PGH_logo.svg" referrerpolicy="no-referrer" style="display:block;" alt="UP-PGH Logo" onerror="this.style.display='none'; var fb=document.getElementById('pghLogoSvg1'); if(fb) fb.style.display='block';" />
+              <!-- Fallback monochrome inline SVG hospital seal if Wikimedia Commons is unreachable -->
+              <svg id="pghLogoSvg1" class="pgh-logo-target" style="display:none;" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-label="UP-PGH Seal">
+                <circle cx="50" cy="50" r="46" fill="none" stroke="#7b1113" stroke-width="3.5"/>
+                <circle cx="50" cy="50" r="39" fill="none" stroke="#111827" stroke-width="1.2"/>
+                <circle cx="50" cy="50" r="24" fill="#7b1113" opacity="0.1"/>
+                <path d="M50 22 L56 38 L72 38 L59 48 L64 64 L50 54 L36 64 L41 48 L28 38 L44 38 Z" fill="none" stroke="#7b1113" stroke-width="1.5" opacity="0.35"/>
+                <text x="50" y="47" text-anchor="middle" font-size="13" font-weight="900" fill="#7b1113" font-family="Arial, sans-serif">UP</text>
+                <text x="50" y="61" text-anchor="middle" font-size="13" font-weight="900" fill="#111827" font-family="Arial, sans-serif">PGH</text>
+                <text x="50" y="19" text-anchor="middle" font-size="5.5" font-weight="700" fill="#111827" font-family="Arial, sans-serif">PHILIPPINE GENERAL HOSPITAL</text>
+                <text x="50" y="84" text-anchor="middle" font-size="6" font-weight="700" fill="#7b1113" font-family="Arial, sans-serif">1907 • MANILA</text>
+              </svg>
+            </div>
+
+            <div class="pgh-title-block">
+              <div class="hosp">PHILIPPINE GENERAL HOSPITAL</div>
+              <div class="sub">The National University Hospital</div>
+              <div class="sub">University of the Philippines Manila</div>
+              <div class="dept">DEPARTMENT OF MEDICINE</div>
+              <div class="unit">Infectious Disease Section</div>
+              <div class="unit">STD/AIDS Guidance, Intervention, Prevention (S.A.G.I.P.) Unit</div>
+              <div style="font-size:6.2pt;">Taft Avenue, Manila</div>
+            </div>
+
+            <div class="pgh-meta-box">
+              <div class="case-no-box">
+                <label for="caseNumber">CASE NUMBER (7 digits) *</label>
+                <input type="text" id="caseNumber" name="caseNumber" class="case-no-input" inputmode="numeric" maxlength="7" placeholder="0000000" required />
+              </div>
+              <div class="pgh-meta-row">
+                <span>DOH HTS FORM 2021</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- MAIN BANNER -->
+          <div class="banner-row">
+            <div class="banner-title">HIV TESTING</div>
+            <div class="banner-badge">HTS</div>
+          </div>
+
+          <!-- INTRO TEXT -->
+          <div style="border:0.75pt solid #000000; padding:2.5pt 4.5pt; margin-bottom:2.2pt; font-size:6.5pt; text-align:justify; line-height:1.2;">
+            The Department of Health (DOH) has an existing program for the prevention and control of the Human Immunodeficiency Virus (HIV) in the Philippines. The Epidemiology Bureau (EB) of DOH is mandated by Republic Act 11166 &amp; 11332 to collect information that will be used in planning activities to help stop the spread of HIV and to support and treat those diagnosed with HIV. Your full cooperation is very important to this program. Please answer all questions as honestly as possible.
+          </div>
+
+          <!-- ABOUT THE TEST -->
+          <div class="sec-bar">ABOUT THE TEST</div>
+          <table class="form-table">
+            <tr>
+              <td style="width:65%; font-size:6.3pt; text-align:justify; line-height:1.2; padding:2pt 4pt;">
+                <strong>What is HIV testing?</strong><br />
+                An HIV test refers to a procedure used to identify if you have antibodies to HIV, the virus that causes AIDS. A specimen, usually blood, and a DOH-Food and Drug Administration (FDA)-registered diagnostic kit is needed to perform the test. The test may be performed by a trained/supervised healthcare worker or lay person, or by oneself, depending on the modality.<br />
+                If the first test (screening) is reactive, another test (confirmatory) will be done to make sure that the first test is confirmed to be positive. A positive test means you have been infected with HIV. A non-reactive or negative test means you are not infected or your body has not produced the sufficient level of antibodies (within window period) that can be detected by the HIV rapid diagnostic test kits. If you are non-reactive or negative, and had a recent exposure within the window period, you need to undergo another test 4 weeks after your risk exposure.
+              </td>
+              <td style="width:35%; font-size:6.3pt; text-align:justify; line-height:1.2; padding:2pt 4pt;">
+                <strong>Confidentiality of HIV Testing</strong><br />
+                Your personal information and HIV test result is confidential adherent to the provisions of RA 11166 Philippine HIV and AIDS Policy Act, RA 10173 Data Privacy Act of 2012 and its IRR of 2016.
+              </td>
+            </tr>
+          </table>
+
+          <!-- INFORMED CONSENT -->
+          <div class="sec-bar">INFORMED CONSENT</div>
+          <table class="form-table">
+            <tr>
+              <td style="width:62%; padding:2.5pt 4pt;">
+                <div style="font-size:6.8pt; line-height:1.25;">
+                  I, <input type="text" id="consentName" name="consentName" class="inline-input uppercase" style="width:155pt;" placeholder="CLIENT / CHILD / PROXY CONSENT PROVIDER" />, was given information about HIV, its testing process, and was able to ask questions about HIV. I agree to undergo HIV testing.
+                </div>
+                <div style="margin-top:9pt; text-align:center;">
+                  <img id="sigPreviewImg" class="sig-preview-img" alt="Signature" />
+                  <div class="sig-row">
+                    <input type="text" id="consentSignature" name="consentSignature" class="uppercase text-center" placeholder="Type Name & Signature" />
+                    <button type="button" class="sig-btn no-print" id="btnOpenSig">✍ Draw</button>
+                  </div>
+                  <div class="text-muted" style="font-weight:700; margin-top:1pt;">Name and Signature</div>
+                </div>
+              </td>
+              <td style="width:38%; vertical-align:middle; padding:2.5pt 4pt;">
+                <label class="cb-label" style="align-items:flex-start;">
+                  <input type="checkbox" id="verbalConsent" name="verbalConsent" />
+                  <span><strong>Verbal Consent</strong><br />(applicable for clients 15 y/o and above undergoing either CBS or self-testing)</span>
+                </label>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" style="padding:2pt 4pt;">
+                <div style="font-size:6.5pt; line-height:1.18; margin-bottom:2pt;">
+                  By providing my contact details, I am allowing the HTS provider to contact me on updates regarding the services provided including but not limited to: test result, combination prevention services, and notification for retesting.
+                </div>
+                <div class="flex-row" style="gap:8pt;">
+                  <div class="flex-1 flex-row">
+                    <label for="contactNumber" class="fld-label" style="white-space:nowrap; margin:0;">Contact Number:</label>
+                    <input type="tel" id="contactNumber" name="contactNumber" placeholder="09XXXXXXXXX or landline" />
+                  </div>
+                  <div class="flex-1 flex-row">
+                    <label for="emailAddress" class="fld-label" style="white-space:nowrap; margin:0;">Email address:</label>
+                    <input type="email" id="emailAddress" name="emailAddress" placeholder="name@example.com" />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- PERSONAL INFORMATION SHEET BANNER -->
+          <div class="sec-bar center" style="font-size:7.6pt;">PERSONAL INFORMATION SHEET (HTS FORM)</div>
+          <div style="border:0.75pt solid #000000; border-top:none; padding:1.6pt 4pt; font-size:6.4pt; text-align:center; background:#f9fafb; margin-bottom:2.2pt; -webkit-print-color-adjust:exact; print-color-adjust:exact;">
+            All information given will be <strong>STRICTLY CONFIDENTIAL</strong>. Please fill out this form <strong>COMPLETELY</strong> and as honestly as possible. Please write in <strong>CAPITAL LETTERS</strong> and <strong>CHECK</strong> the appropriate boxes.
+          </div>
+
+          <!-- DEMOGRAPHIC DATA -->
+          <div class="sec-bar light">DEMOGRAPHIC DATA</div>
+          <table class="form-table">
+            <!-- Row 1-3 -->
+            <tr>
+              <td style="width:26%;">
+                <span class="fld-label"><span class="fld-num">1</span>Test Date: *</span>
+                <input type="date" id="testDate" name="testDate" required />
+              </td>
+              <td style="width:37%;">
+                <span class="fld-label"><span class="fld-num">2</span>PhilHealth Number:</span>
+                <div class="flex-row">
+                  <input type="text" id="philhealthNo" name="philhealthNo" inputmode="numeric" maxlength="12" placeholder="12-digit number" style="flex:1;" />
+                  <label class="cb-label" style="white-space:nowrap;">
+                    <input type="checkbox" id="noPhilhealth" name="noPhilhealth" /> Not enrolled
+                  </label>
+                </div>
+              </td>
+              <td style="width:37%;">
+                <span class="fld-label"><span class="fld-num">3</span>PhilSys Number:</span>
+                <div class="flex-row">
+                  <input type="text" id="philsysNo" name="philsysNo" inputmode="numeric" maxlength="16" placeholder="12 or 16-digit" style="flex:1;" />
+                  <label class="cb-label" style="white-space:nowrap;">
+                    <input type="checkbox" id="noPhilsys" name="noPhilsys" /> No PhilSys #
+                  </label>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 4: Full Name -->
+            <tr>
+              <td colspan="3">
+                <span class="fld-label"><span class="fld-num">4</span>Name (Full name) — Auto-UPPERCASE:</span>
+                <div class="flex-row" style="gap:5pt;">
+                  <div style="flex:2;">
+                    <input type="text" id="firstName" name="firstName" class="uppercase" placeholder="FIRST NAME *" required />
+                    <span class="text-muted">First Name * (min 2 chars)</span>
+                  </div>
+                  <div style="flex:1.5;">
+                    <input type="text" id="middleName" name="middleName" class="uppercase" placeholder="MIDDLE NAME" />
+                    <span class="text-muted">Middle Name</span>
+                  </div>
+                  <div style="flex:2;">
+                    <input type="text" id="lastName" name="lastName" class="uppercase" placeholder="LAST NAME *" required />
+                    <span class="text-muted">Last Name * (min 2 chars)</span>
+                  </div>
+                  <div style="width:56pt;">
+                    <select id="suffix" name="suffix">
+                      <option value="">None</option>
+                      <option value="JR.">Jr.</option>
+                      <option value="SR.">Sr.</option>
+                      <option value="II">II</option>
+                      <option value="III">III</option>
+                      <option value="IV">IV</option>
+                      <option value="V">V</option>
+                      <option value="VI">VI</option>
+                      <option value="OTHER">Other</option>
+                    </select>
+                    <span class="text-muted">Suffix</span>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 5: UIC -->
+            <tr>
+              <td colspan="3">
+                <div class="flex-row" style="gap:10pt; flex-wrap:wrap;">
+                  <div class="flex-row">
+                    <span class="fld-label" style="margin:0;"><span class="fld-num">5</span>First 2 letters of mother's FIRST name:</span>
+                    <input type="text" id="motherFirst2" name="motherFirst2" class="uppercase text-center w-xs" maxlength="2" placeholder="XX" />
+                  </div>
+                  <div class="flex-row">
+                    <span class="fld-label" style="margin:0;">First 2 letters of father's FIRST name:</span>
+                    <input type="text" id="fatherFirst2" name="fatherFirst2" class="uppercase text-center w-xs" maxlength="2" placeholder="XX" />
+                  </div>
+                  <div class="flex-row">
+                    <span class="fld-label" style="margin:0;">Birth order (among mother's children):</span>
+                    <select id="birthOrder" name="birthOrder" class="w-sm">
+                      <option value="">--</option>
+                      <option value="1">1</option><option value="2">2</option><option value="3">3</option>
+                      <option value="4">4</option><option value="5">5</option><option value="6">6</option>
+                      <option value="7">7</option><option value="8">8</option><option value="9">9</option>
+                      <option value="10">10</option><option value="11">11</option><option value="12">12</option>
+                      <option value="13">13</option><option value="14">14</option><option value="15+">15+</option>
+                    </select>
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 6: Birthdate & Age -->
+            <tr>
+              <td>
+                <span class="fld-label"><span class="fld-num">6</span>Birth date: *</span>
+                <input type="date" id="birthDate" name="birthDate" required />
+              </td>
+              <td>
+                <span class="fld-label">Age (auto-computed):</span>
+                <input type="text" id="ageYears" name="ageYears" readonly placeholder="Years" class="text-center" />
+              </td>
+              <td>
+                <span class="fld-label">Age in months (for &lt; 1 year old):</span>
+                <input type="text" id="ageMonths" name="ageMonths" readonly placeholder="N/A if ≥ 1 yr" class="text-center" />
+              </td>
+            </tr>
+
+            <!-- Row 7: Sex & Gender -->
+            <tr>
+              <td colspan="3">
+                <div class="flex-row" style="gap:16pt; flex-wrap:wrap;">
+                  <div class="cb-group" id="sexGroup" data-mutex="sex">
+                    <span class="fld-label" style="margin:0;"><span class="fld-num">7</span>Sex (assigned at birth): *</span>
+                    <label class="cb-label"><input type="checkbox" name="sex" value="Male" id="sexMale" /> Male</label>
+                    <label class="cb-label"><input type="checkbox" name="sex" value="Female" id="sexFemale" /> Female</label>
+                  </div>
+                  <div class="cb-group" data-mutex="genderIdentity">
+                    <span class="fld-label" style="margin:0;">Gender identity:</span>
+                    <label class="cb-label"><input type="checkbox" name="genderIdentity" value="Man" /> Man</label>
+                    <label class="cb-label"><input type="checkbox" name="genderIdentity" value="Woman" /> Woman</label>
+                    <label class="cb-label"><input type="checkbox" name="genderIdentity" value="Others" id="genderOtherCb" /> Others:</label>
+                    <input type="text" id="genderOtherText" name="genderOtherText" class="w-md" placeholder="Specify" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 8: Residence & Birthplace -->
+            <tr>
+              <td>
+                <span class="fld-label"><span class="fld-num">8</span>Current Place of Residence:</span>
+                <div class="flex-row">
+                  <input type="text" id="currCity" name="currCity" list="phCities" placeholder="City/Municipality" />
+                  <input type="text" id="currProv" name="currProv" list="phProvinces" placeholder="Province" />
+                </div>
+              </td>
+              <td>
+                <div class="flex-row" style="justify-content:space-between;">
+                  <span class="fld-label">Permanent Residence:</span>
+                  <label class="cb-label no-print" style="font-size:5.9pt;">
+                    <input type="checkbox" id="sameAsCurrent" /> Same as current
+                  </label>
+                </div>
+                <div class="flex-row">
+                  <input type="text" id="permCity" name="permCity" list="phCities" placeholder="City/Municipality" />
+                  <input type="text" id="permProv" name="permProv" list="phProvinces" placeholder="Province" />
+                </div>
+              </td>
+              <td>
+                <span class="fld-label">Place of Birth:</span>
+                <div class="flex-row">
+                  <input type="text" id="pobCity" name="pobCity" list="phCities" placeholder="City/Municipality" />
+                  <input type="text" id="pobProv" name="pobProv" list="phProvinces" placeholder="Province" />
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 9 & 10: Nationality & Civil Status -->
+            <tr>
+              <td>
+                <span class="fld-label"><span class="fld-num">9</span>Nationality:</span>
+                <div class="cb-group" data-mutex="nationality">
+                  <label class="cb-label"><input type="checkbox" name="nationality" value="Filipino" id="natFilipino" /> Filipino</label>
+                  <label class="cb-label"><input type="checkbox" name="nationality" value="Other" id="natOtherCb" /> Other:</label>
+                  <input type="text" id="natOtherText" name="natOtherText" list="countryList" class="inline-input" style="width:68pt;" placeholder="Specify" disabled />
+                </div>
+              </td>
+              <td colspan="2">
+                <span class="fld-label"><span class="fld-num">10</span>Civil Status: *</span>
+                <div class="cb-group" id="civilStatusGroup" data-mutex="civilStatus">
+                  <label class="cb-label"><input type="checkbox" name="civilStatus" value="Single" /> Single</label>
+                  <label class="cb-label"><input type="checkbox" name="civilStatus" value="Married" /> Married</label>
+                  <label class="cb-label"><input type="checkbox" name="civilStatus" value="Separated" /> Separated</label>
+                  <label class="cb-label"><input type="checkbox" name="civilStatus" value="Widowed" /> Widowed</label>
+                  <label class="cb-label"><input type="checkbox" name="civilStatus" value="Divorced" /> Divorced</label>
+                </div>
+              </td>
+            </tr>
+
+            <!-- Row 11 & 12: Living with partner, Children, Pregnant -->
+            <tr>
+              <td colspan="2">
+                <div class="flex-row" style="gap:12pt;">
+                  <div class="cb-group" data-mutex="livingWithPartner">
+                    <span class="fld-label" style="margin:0;"><span class="fld-num">11</span>Are you currently living with a partner?</span>
+                    <label class="cb-label"><input type="checkbox" name="livingWithPartner" value="No" /> No</label>
+                    <label class="cb-label"><input type="checkbox" name="livingWithPartner" value="Yes" /> Yes</label>
+                  </div>
+                  <div class="flex-row">
+                    <span class="fld-label" style="margin:0;">Number of children:</span>
+                    <select id="numChildren" name="numChildren" class="w-sm">
+                      <option value="">--</option>
+                      <option value="0">0</option><option value="1">1</option><option value="2">2</option>
+                      <option value="3">3</option><option value="4">4</option><option value="5">5</option>
+                      <option value="6">6</option><option value="7">7</option><option value="8">8</option>
+                      <option value="9">9</option><option value="10">10</option><option value="11+">11+</option>
+                    </select>
+                  </div>
+                </div>
+              </td>
+              <td>
+                <span class="fld-label"><span class="fld-num">12</span>Currently pregnant? (for female clients only)</span>
+                <div class="cb-group" data-mutex="pregnant">
+                  <label class="cb-label"><input type="checkbox" name="pregnant" value="No" id="pregNo" /> No</label>
+                  <label class="cb-label"><input type="checkbox" name="pregnant" value="Yes" id="pregYes" /> Yes</label>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- EDUCATION & OCCUPATION -->
+          <div class="sec-bar light">EDUCATION &amp; OCCUPATION</div>
+          <table class="form-table">
+            <tr>
+              <td colspan="2">
+                <span class="fld-label"><span class="fld-num">13</span>Highest Education Attainment?</span>
+                <div class="cb-group" data-mutex="education">
+                  <label class="cb-label"><input type="checkbox" name="education" value="No grade completed" /> No grade completed</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="Pre-school" /> Pre-school</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="Elementary" /> Elementary</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="Highschool" /> Highschool</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="Vocational" /> Vocational</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="College" /> College</label>
+                  <label class="cb-label"><input type="checkbox" name="education" value="Post-Graduate" /> Post-Graduate</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:30%;">
+                <span class="fld-label"><span class="fld-num">14</span>Are you currently in school?</span>
+                <div class="cb-group" data-mutex="inSchool" style="margin-top:3pt;">
+                  <label class="cb-label"><input type="checkbox" name="inSchool" value="No" /> No</label>
+                  <label class="cb-label"><input type="checkbox" name="inSchool" value="Yes" /> Yes</label>
+                </div>
+              </td>
+              <td style="width:70%;">
+                <span class="fld-label"><span class="fld-num">15</span>Are you currently working?</span>
+                <div style="display:flex; flex-direction:column; gap:2pt;" data-mutex="working">
+                  <div class="flex-row">
+                    <label class="cb-label" style="white-space:nowrap;"><input type="checkbox" name="working" value="Yes" id="workYes" /> Yes. Current occupation (main source of income):</label>
+                    <input type="text" id="currOccupation" name="currOccupation" class="flex-1" placeholder="Current occupation" disabled />
+                  </div>
+                  <div class="flex-row">
+                    <label class="cb-label" style="white-space:nowrap;"><input type="checkbox" name="working" value="No" id="workNo" /> No. Previous occupation in the past 12 months:</label>
+                    <input type="text" id="prevOccupation" name="prevOccupation" class="flex-1" placeholder="Previous occupation" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex-row" style="gap:10pt; flex-wrap:wrap;">
+                  <div class="cb-group" data-mutex="overseas5yr">
+                    <span class="fld-label" style="margin:0;"><span class="fld-num">16</span>Did you reside or work overseas/abroad in the past
+                      <input type="number" id="overseasYearsSpan" name="overseasYearsSpan" class="inline-input text-center" style="width:24pt;" min="1" max="50" value="5" placeholder="#" />
+                      years?
+                    </span>
+                    <label class="cb-label"><input type="checkbox" name="overseas5yr" value="No" id="overseasNo" /> No</label>
+                    <label class="cb-label"><input type="checkbox" name="overseas5yr" value="Yes" id="overseasYes" /> Yes</label>
+                  </div>
+                  <div class="cb-group" data-mutex="workedAbroad">
+                    <span class="fld-label" style="margin:0;">Did you work overseas/abroad?</span>
+                    <label class="cb-label"><input type="checkbox" name="workedAbroad" value="No" id="workedAbroadNo" disabled /> No</label>
+                    <label class="cb-label"><input type="checkbox" name="workedAbroad" value="Yes" id="workedAbroadYes" disabled /> Yes, year of return:</label>
+                    <input type="text" id="returnYear" name="returnYear" class="inline-input text-center w-sm" maxlength="4" inputmode="numeric" placeholder="YYYY" disabled />
+                  </div>
+                </div>
+                <div class="flex-row mt-2" style="gap:12pt; flex-wrap:wrap;">
+                  <div class="cb-group" data-mutex="overseasBase">
+                    <span class="fld-label" style="margin:0;">Where were you based?</span>
+                    <label class="cb-label"><input type="checkbox" name="overseasBase" value="On a ship" class="overseas-detail" disabled /> On a ship</label>
+                    <label class="cb-label"><input type="checkbox" name="overseasBase" value="Land" class="overseas-detail" disabled /> Land</label>
+                  </div>
+                  <div class="flex-row flex-1">
+                    <span class="fld-label" style="margin:0; white-space:nowrap;">What country did you last work in? (For seafarer, last port of exit):</span>
+                    <input type="text" id="lastCountry" name="lastCountry" list="countryList" class="overseas-detail" placeholder="Country / Port" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+        </div><!-- /sheet-content -->
+
+        <!-- PAGE 1 FOOTER -->
+        <div class="sheet-footer">
+          <span>PERSONAL INFORMATION SHEET (HTS FORM 2021)</span>
+          <span>Page 1 of 2</span>
+        </div>
+      </section>
+
+      <div class="sheet-tag no-print">
+        <span>Page 2 of 2 — Back Side (Flip on Long Edge)</span>
+        <span>US Letter (8.5" × 11")</span>
+      </div>
+
+      <!-- ================================================================
+           PAGE 2
+      ================================================================ -->
+      <section class="sheet sheet-page-2" id="page2">
+        <div class="sheet-content">
+
+          <!-- TOP BAR REPEAT -->
+          <div class="banner-row">
+            <div class="banner-title" style="font-size:10.5pt; justify-content:space-between;">
+              <div style="display:flex; align-items:center; gap:6pt;">
+                <img id="pghLogoImg2" class="pgh-logo-img" src="https://commons.wikimedia.org/wiki/Special:FilePath/UP_PGH_logo.svg" referrerpolicy="no-referrer" style="height:16pt; width:auto; max-width:24pt; object-fit:contain; display:block;" alt="UP-PGH Logo" onerror="this.style.display='none';" />
+                <span>HIV TESTING</span>
+              </div>
+              <div style="font-size:6.8pt; font-weight:700; display:flex; gap:10pt;">
+                <span>Case No.: <u id="mirrorCaseNo" style="letter-spacing:0.8pt;">_______</u></span>
+                <span>Client: <u id="mirrorClientName">____________________</u></span>
+              </div>
+            </div>
+            <div class="banner-badge" style="font-size:10.5pt;">HTS</div>
+          </div>
+          <div style="font-size:6.4pt; text-align:center; font-style:italic; margin-bottom:2pt;">
+            You may answer this on your own or with assistance from a counselor or healthcare provider
+          </div>
+
+          <!-- HISTORY OF EXPOSURE / RISK ASSESSMENT -->
+          <div class="sec-bar">HISTORY OF EXPOSURE / RISK ASSESSMENT</div>
+          <table class="form-table compact-table">
+            <tr>
+              <td colspan="5">
+                <div class="flex-row" style="justify-content:space-between; flex-wrap:wrap; gap:3pt;">
+                  <span style="font-size:6.3pt;">Answer all. Please check the appropriate column for each item, and provide history of risk if applicable.</span>
+                  <div class="cb-group" data-mutex="motherHIV" style="font-size:6.4pt;">
+                    <strong>Did your birth mother have HIV when you were born?</strong>
+                    <label class="cb-label"><input type="checkbox" name="motherHIV" value="Do not know" /> Do not know</label>
+                    <label class="cb-label"><input type="checkbox" name="motherHIV" value="No" /> No</label>
+                    <label class="cb-label"><input type="checkbox" name="motherHIV" value="Yes" /> Yes</label>
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr style="background:#f3f4f6; -webkit-print-color-adjust:exact; print-color-adjust:exact;">
+              <th style="width:42%; text-align:left; font-size:6.5pt;"><span class="fld-num">17</span>History of sexual activity (oral/anal/vaginal)</th>
+              <th style="width:6%; text-align:center; font-size:6.5pt;">No</th>
+              <th style="width:6%; text-align:center; font-size:6.5pt;">Yes</th>
+              <th style="width:23%; text-align:center; font-size:6.0pt;">Date of most recent anal or neo/vaginal sex (MM/YYYY)</th>
+              <th style="width:23%; text-align:center; font-size:6.0pt;">Date of most recent CONDOMLESS anal or neo/vaginal sex (MM/YYYY)</th>
+            </tr>
+            <tr data-risk-row="sexMale">
+              <td style="font-size:6.8pt;"><strong>Sex with a MALE*</strong></td>
+              <td class="text-center"><input type="checkbox" name="sexMale" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="sexMale" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="sexMaleDate" name="sexMaleDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+              <td><input type="text" id="sexMaleCondomless" name="sexMaleCondomless" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="sexFemale">
+              <td style="font-size:6.8pt;"><strong>Sex with a FEMALE**</strong></td>
+              <td class="text-center"><input type="checkbox" name="sexFemale" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="sexFemale" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="sexFemaleDate" name="sexFemaleDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+              <td><input type="text" id="sexFemaleCondomless" name="sexFemaleCondomless" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr>
+              <td colspan="5" class="text-muted" style="font-size:5.7pt;">
+                *Sex partners whose assigned sex at birth is MALE, including transgender and/or nonbinary &nbsp;|&nbsp;
+                **Sex partners whose assigned sex at birth is FEMALE, including transgender and/or nonbinary
+              </td>
+            </tr>
+          </table>
+
+          <!-- Risk Behaviors Table -->
+          <table class="form-table compact-table">
+            <tr style="background:#f3f4f6; -webkit-print-color-adjust:exact; print-color-adjust:exact;">
+              <th style="width:60%; text-align:left; font-size:6.5pt;">Risk Behavior / Exposure</th>
+              <th style="width:8%; text-align:center; font-size:6.5pt;">No</th>
+              <th style="width:8%; text-align:center; font-size:6.5pt;">Yes</th>
+              <th style="width:24%; text-align:center; font-size:6.4pt;">Date of most recent risk (MM/YYYY)</th>
+            </tr>
+            <tr data-risk-row="paidForSex">
+              <td style="font-size:6.8pt;">Paid for sex (in cash or kind)</td>
+              <td class="text-center"><input type="checkbox" name="paidForSex" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="paidForSex" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="paidForSexDate" name="paidForSexDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="receivedPayment">
+              <td style="font-size:6.8pt;">Received payment (cash or in kind) in exchange for sex</td>
+              <td class="text-center"><input type="checkbox" name="receivedPayment" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="receivedPayment" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="receivedPaymentDate" name="receivedPaymentDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="sexUnderDrugs">
+              <td style="font-size:6.8pt;">Had sex under the influence of drugs</td>
+              <td class="text-center"><input type="checkbox" name="sexUnderDrugs" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="sexUnderDrugs" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="sexUnderDrugsDate" name="sexUnderDrugsDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="sharedNeedles">
+              <td style="font-size:6.8pt;">Shared needles in injection of drugs</td>
+              <td class="text-center"><input type="checkbox" name="sharedNeedles" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="sharedNeedles" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="sharedNeedlesDate" name="sharedNeedlesDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="bloodTransfusion">
+              <td style="font-size:6.8pt;">Received blood transfusion</td>
+              <td class="text-center"><input type="checkbox" name="bloodTransfusion" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="bloodTransfusion" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="bloodTransfusionDate" name="bloodTransfusionDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+            <tr data-risk-row="occExposure">
+              <td style="font-size:6.8pt;">Occupational exposure (needlestick/sharps)</td>
+              <td class="text-center"><input type="checkbox" name="occExposure" value="No" class="risk-no" /></td>
+              <td class="text-center"><input type="checkbox" name="occExposure" value="Yes" class="risk-yes" /></td>
+              <td><input type="text" id="occExposureDate" name="occExposureDate" class="mmyyyy text-center" maxlength="7" placeholder="MM/YYYY" disabled /></td>
+            </tr>
+          </table>
+
+          <!-- REASONS FOR HIV TESTING -->
+          <div class="sec-bar light"><span><span class="fld-num">18</span>REASONS FOR HIV TESTING (Please check all that apply.)</span></div>
+          <table class="form-table">
+            <tr>
+              <td style="width:50%;">
+                <div style="display:flex; flex-direction:column; gap:1.8pt;">
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Possible exposure to HIV" /> Possible exposure to HIV</label>
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Recommended by physician/nurse/midwife" /> Recommended by physician/nurse/midwife</label>
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Referred by a peer educator" /> Referred by a peer educator</label>
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Received text/email" /> Received a text message/email encouraging me to get an HIV test</label>
+                </div>
+              </td>
+              <td style="width:50%;">
+                <div style="display:flex; flex-direction:column; gap:1.8pt;">
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Employment - Overseas/Abroad" /> Employment - Overseas/Abroad</label>
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Employment - Local/Philippines" /> Employment - Local/Philippines</label>
+                  <label class="cb-label"><input type="checkbox" name="reason" value="Requirement for insurance" /> Requirement for insurance</label>
+                  <div class="flex-row">
+                    <label class="cb-label"><input type="checkbox" name="reason" value="Other" id="reasonOtherCb" /> Other (please specify):</label>
+                    <input type="text" id="reasonOtherText" name="reasonOtherText" class="flex-1" placeholder="Specify reason" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- PREVIOUS HIV TEST -->
+          <div class="sec-bar light"><span><span class="fld-num">19</span>PREVIOUS HIV TEST</span></div>
+          <table class="form-table">
+            <tr>
+              <td colspan="2">
+                <div class="cb-group" data-mutex="prevTest">
+                  <strong style="font-size:6.8pt;">Have you ever been tested for HIV before?</strong>
+                  <label class="cb-label"><input type="checkbox" name="prevTest" value="No" id="prevTestNo" /> No</label>
+                  <label class="cb-label"><input type="checkbox" name="prevTest" value="Yes" id="prevTestYes" /> Yes. Date of most recent test?</label>
+                  <select id="prevTestMonth" name="prevTestMonth" class="w-md prev-test-detail" disabled>
+                    <option value="">Month</option>
+                    <option value="01">01 - January</option><option value="02">02 - February</option>
+                    <option value="03">03 - March</option><option value="04">04 - April</option>
+                    <option value="05">05 - May</option><option value="06">06 - June</option>
+                    <option value="07">07 - July</option><option value="08">08 - August</option>
+                    <option value="09">09 - September</option><option value="10">10 - October</option>
+                    <option value="11">11 - November</option><option value="12">12 - December</option>
+                  </select>
+                  <input type="text" id="prevTestYear" name="prevTestYear" class="w-sm text-center prev-test-detail" maxlength="4" inputmode="numeric" placeholder="YYYY" disabled />
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:55%;">
+                <span class="fld-label">Which HTS provider (facility or organization) conducted the test?</span>
+                <input type="text" id="prevTestProvider" name="prevTestProvider" class="prev-test-detail" disabled />
+              </td>
+              <td style="width:45%;">
+                <span class="fld-label">City/Municipality:</span>
+                <input type="text" id="prevTestCity" name="prevTestCity" list="phCities" class="prev-test-detail" disabled />
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="cb-group" data-mutex="prevTestResult">
+                  <span class="fld-label" style="margin:0;">What was the result?</span>
+                  <label class="cb-label"><input type="checkbox" name="prevTestResult" value="Reactive" class="prev-test-detail" disabled /> Reactive</label>
+                  <label class="cb-label"><input type="checkbox" name="prevTestResult" value="Non-reactive" class="prev-test-detail" disabled /> Non-reactive</label>
+                  <label class="cb-label"><input type="checkbox" name="prevTestResult" value="Indeterminate" class="prev-test-detail" disabled /> Indeterminate</label>
+                  <label class="cb-label"><input type="checkbox" name="prevTestResult" value="Was not able to get result" class="prev-test-detail" disabled /> Was not able to get result</label>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- PROVIDER ONLY DIVIDER -->
+          <div class="sec-bar center" style="margin-top:3pt; background:#000000; font-size:7.0pt;">
+            To be filled out by HTS PROVIDER only
+          </div>
+
+          <!-- MEDICAL HISTORY & CLINICAL PICTURE -->
+          <div class="sec-bar light">MEDICAL HISTORY &amp; CLINICAL PICTURE (Please check all that apply.)</div>
+          <table class="form-table">
+            <tr>
+              <td colspan="2">
+                <div class="cb-group" style="justify-content:space-between;">
+                  <span class="fld-num">20</span>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="Current TB patient" /> Current TB patient</label>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="Diagnosed with other STIs" /> Diagnosed with other STIs</label>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="Taken PEP" /> Taken PEP</label>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="With hepatitis B" /> With hepatitis B</label>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="With hepatitis C" /> With hepatitis C</label>
+                  <label class="cb-label"><input type="checkbox" name="medHist" value="Taking PrEP" /> Taking PrEP</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:55%;">
+                <div class="flex-row" style="flex-wrap:wrap; gap:4pt;" data-mutex="clinicalPic">
+                  <span class="fld-label" style="margin:0;"><span class="fld-num">21</span>Clinical Picture:</span>
+                  <label class="cb-label"><input type="checkbox" name="clinicalPic" value="Asymptomatic" id="clinAsymp" /> Asymptomatic</label>
+                  <label class="cb-label"><input type="checkbox" name="clinicalPic" value="Symptomatic" id="clinSymp" /> Symptomatic</label>
+                  <input type="text" id="clinSxDesc" name="clinSxDesc" class="flex-1" placeholder="Describe S/Sx" disabled />
+                </div>
+              </td>
+              <td style="width:45%;">
+                <div class="flex-row" style="gap:4pt;">
+                  <span class="fld-label" style="margin:0; white-space:nowrap;">WHO Staging:</span>
+                  <select id="whoStage" name="whoStage" class="flex-1">
+                    <option value="">Select...</option>
+                    <option value="No physician">No physician to do staging</option>
+                    <option value="Stage 1">Stage 1</option>
+                    <option value="Stage 2">Stage 2</option>
+                    <option value="Stage 3">Stage 3</option>
+                    <option value="Stage 4">Stage 4</option>
+                  </select>
+                  <label class="cb-label" style="white-space:nowrap;">
+                    <input type="checkbox" id="noPhysicianCb" /> No physician
+                  </label>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- TESTING DETAILS -->
+          <div class="sec-bar light">TESTING DETAILS</div>
+          <table class="form-table">
+            <tr>
+              <td colspan="2">
+                <div class="cb-group" data-mutex="clientType">
+                  <span class="fld-label" style="margin:0;"><span class="fld-num">22</span>Client type (select one):</span>
+                  <label class="cb-label"><input type="checkbox" name="clientType" value="Inpatient" /> Inpatient</label>
+                  <label class="cb-label"><input type="checkbox" name="clientType" value="Walk-in/outpatient" /> Walk-in/outpatient</label>
+                  <label class="cb-label"><input type="checkbox" name="clientType" value="PDL" /> Persons Deprived of Liberty (PDL)</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <span class="fld-label"><span class="fld-num">23</span>Mode of reach (select all that apply):</span>
+                <div class="cb-group" style="gap:2pt 7pt;">
+                  <label class="cb-label"><input type="checkbox" name="modeReach" value="Clinical reach" /> Clinical reach</label>
+                  <label class="cb-label"><input type="checkbox" name="modeReach" value="Online" /> Online</label>
+                  <label class="cb-label"><input type="checkbox" name="modeReach" value="Index testing" /> Index testing</label>
+                  <label class="cb-label"><input type="checkbox" name="modeReach" value="SSNT" /> Social and sexual network testing</label>
+                  <label class="cb-label"><input type="checkbox" name="modeReach" value="Outreach" /> Outreach in physical venues</label>
+                  <div class="flex-row flex-1">
+                    <label class="cb-label"><input type="checkbox" name="modeReach" value="Mobile HTS" id="mobileHtsCb" /> Mobile HTS/Outreach venue:</label>
+                    <input type="text" id="mobileVenue" name="mobileVenue" class="flex-1" placeholder="Specify venue" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2" data-mutex="testAcceptance">
+                <div class="flex-row mb-2">
+                  <span class="fld-num">24</span>
+                  <label class="cb-label" style="white-space:nowrap;"><input type="checkbox" name="testAcceptance" value="Refused" id="refusedCb" /> <strong>Refused HIV Testing</strong> — Reason for refusal:</label>
+                  <input type="text" id="refusalReason" name="refusalReason" class="flex-1" placeholder="Specify reason for refusal" disabled />
+                </div>
+                <div class="flex-row" style="gap:7pt; flex-wrap:wrap;">
+                  <label class="cb-label"><input type="checkbox" name="testAcceptance" value="Accepted" id="acceptedCb" /> <strong>Accepted HIV Testing</strong> — HIV testing modality:</label>
+                  <label class="cb-label"><input type="checkbox" name="modality" value="FBT" class="modality-cb" disabled /> Facility-based testing (FBT)</label>
+                  <label class="cb-label"><input type="checkbox" name="modality" value="Non-lab FBT" class="modality-cb" disabled /> Non-laboratory FBT</label>
+                  <label class="cb-label"><input type="checkbox" name="modality" value="CBS" class="modality-cb" disabled /> Community-based Self-testing</label>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex-row" style="gap:2pt 6pt; flex-wrap:wrap;">
+                  <span class="fld-label" style="margin:0; white-space:nowrap;">Linkage (choose all that apply):</span>
+                  <label class="cb-label"><input type="checkbox" name="linkage" value="Refer to ART" /> Refer to ART</label>
+                  <label class="cb-label"><input type="checkbox" name="linkage" value="Refer for Confirmatory" /> Refer for Confirmatory</label>
+                  <div class="flex-row" style="gap:2.5pt;">
+                    <label class="cb-label" style="white-space:nowrap;"><input type="checkbox" name="linkage" value="Retest" id="retestCb" /> Advise for re-testing in</label>
+                    <input type="number" id="retestNum" name="retestNum" class="w-xs text-center" min="1" max="60" disabled />
+                    <select id="retestUnit" name="retestUnit" class="w-sm" disabled>
+                      <option value="Weeks">Weeks</option>
+                      <option value="Months">Months</option>
+                    </select>
+                    <span class="fld-label" style="margin:0; white-space:nowrap;">Suggested date:</span>
+                    <input type="date" id="retestDate" name="retestDate" class="w-md" disabled />
+                  </div>
+                </div>
+              </td>
+            </tr>
+            <tr>
+              <td style="width:55%;">
+                <span class="fld-label"><span class="fld-num">25</span>Other services provided to client:</span>
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:1.6pt 5pt;">
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="HIV 101" /> HIV 101</label>
+                  <div class="flex-row">
+                    <label class="cb-label"><input type="checkbox" name="otherSvc" value="Condoms" id="condomsCb" /> Condoms, #:</label>
+                    <input type="number" id="condomsQty" name="condomsQty" class="w-xs text-center" min="0" disabled />
+                  </div>
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="IEC materials" /> IEC materials</label>
+                  <div class="flex-row">
+                    <label class="cb-label"><input type="checkbox" name="otherSvc" value="Lubricants" id="lubesCb" /> Lubricants, #:</label>
+                    <input type="number" id="lubesQty" name="lubesQty" class="w-xs text-center" min="0" disabled />
+                  </div>
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="Risk reduction planning" /> Risk reduction planning</label>
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="Offered SSNT" /> Offered SSNT</label>
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="PrEP/PEP" /> Referred to PrEP or given PEP</label>
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="Accepted SSNT" /> Accepted SSNT</label>
+                </div>
+                <div class="flex-row mt-2">
+                  <label class="cb-label"><input type="checkbox" name="otherSvc" value="Other" id="otherSvcCb" /> Other services:</label>
+                  <input type="text" id="otherSvcText" name="otherSvcText" class="flex-1" disabled />
+                </div>
+              </td>
+              <td style="width:45%;">
+                <span class="fld-label">Inventory Information:</span>
+                <div style="display:flex; flex-direction:column; gap:2pt;">
+                  <div class="flex-row">
+                    <span style="width:78pt; font-size:6.4pt;">Brand of test kit used:</span>
+                    <input type="text" id="kitBrand" name="kitBrand" list="testKitBrands" class="flex-1" />
+                  </div>
+                  <div class="flex-row">
+                    <span style="width:78pt; font-size:6.4pt;">Number of test kit used:</span>
+                    <input type="number" id="kitQty" name="kitQty" class="flex-1" min="0" />
+                  </div>
+                  <div class="flex-row">
+                    <span style="width:78pt; font-size:6.4pt;">Test kit lot number:</span>
+                    <input type="text" id="kitLot" name="kitLot" class="flex-1 uppercase" />
+                  </div>
+                  <div class="flex-row">
+                    <span style="width:78pt; font-size:6.4pt;">Expiration date:</span>
+                    <input type="date" id="kitExpiry" name="kitExpiry" class="flex-1" />
+                  </div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+          <!-- HTS PROVIDER DETAILS -->
+          <div class="sec-bar light">HTS PROVIDER DETAILS</div>
+          <table class="form-table">
+            <tr>
+              <td style="width:50%;">
+                <span class="fld-label"><span class="fld-num">26</span>Name of Testing Facility/Organization:</span>
+                <input type="text" id="facilityName" name="facilityName" placeholder="UP-PGH S.A.G.I.P. Unit" />
+              </td>
+              <td style="width:50%;">
+                <span class="fld-label">Complete Mailing Address:</span>
+                <input type="text" id="facilityAddress" name="facilityAddress" placeholder="Taft Avenue, Manila" />
+              </td>
+            </tr>
+            <tr>
+              <td>
+                <span class="fld-label">Contact Numbers:</span>
+                <input type="tel" id="facilityContact" name="facilityContact" placeholder="(02) 8554-8400" />
+              </td>
+              <td>
+                <span class="fld-label">Email address:</span>
+                <input type="email" id="facilityEmail" name="facilityEmail" placeholder="sagip@pgh.gov.ph" />
+              </td>
+            </tr>
+            <tr>
+              <td colspan="2">
+                <div class="flex-row" style="gap:8pt; flex-wrap:wrap;" data-mutex="primaryProvider">
+                  <span class="fld-label" style="margin:0;"><span class="fld-num">27</span>Primary HTS provider (select one):</span>
+                  <label class="cb-label"><input type="checkbox" name="primaryProvider" value="HIV Counsellor" /> HIV Counsellor</label>
+                  <label class="cb-label"><input type="checkbox" name="primaryProvider" value="Medical Technologist" /> Medical Technologist</label>
+                  <label class="cb-label"><input type="checkbox" name="primaryProvider" value="CBS Motivator" /> CBS Motivator</label>
+                  <label class="cb-label"><input type="checkbox" name="primaryProvider" value="Others" id="providerOtherCb" /> Others:</label>
+                  <input type="text" id="providerOtherText" name="providerOtherText" class="w-md" disabled />
+                </div>
+                <div style="margin-top:8pt; text-align:center;">
+                  <input type="text" id="providerNameSig" name="providerNameSig" class="uppercase text-center" style="max-width:255pt; margin:0 auto;" placeholder="Typed Name & Signature of Service Provider" />
+                  <div class="text-muted" style="font-weight:700; margin-top:1pt;">Name &amp; Signature of service provider</div>
+                </div>
+              </td>
+            </tr>
+          </table>
+
+        </div><!-- /sheet-content -->
+
+        <!-- PAGE 2 FOOTER -->
+        <div class="sheet-footer">
+          <span>END</span>
+          <span>PERSONAL INFORMATION SHEET (HTS FORM 2021)</span>
+          <span>Page 2 of 2</span>
+        </div>
+      </section>
+
+    </div>
+  </form>
+
+  <!-- =========================
+       CUSTOM CONFIRM MODAL
+  ========================= -->
+  <div class="modal-backdrop" id="confirmModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span id="confirmTitle">Confirm Action</span>
+        <button type="button" class="btn" id="confirmClose" style="padding:2px 6px;">✕</button>
+      </div>
+      <div class="modal-body" id="confirmMessage"></div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="confirmCancel" style="color:#374151; border-color:#d1d5db; background:#fff;">Cancel</button>
+        <button type="button" class="btn btn-primary" id="confirmOk" style="background:var(--up-maroon); color:#fff; border-color:var(--up-maroon);">Proceed</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================
+       SIGNATURE DRAW MODAL
+  ========================= -->
+  <div class="modal-backdrop" id="sigModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <span>Draw Signature</span>
+        <button type="button" class="btn" id="sigClose" style="padding:2px 6px;">✕</button>
+      </div>
+      <div class="modal-body">
+        <div style="font-size:11px; color:#4b5563;">Sign below using your mouse or finger/stylus:</div>
+        <div class="sig-canvas-wrap">
+          <canvas id="sigCanvas" width="400" height="140"></canvas>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn" id="sigClearBtn" style="color:#374151; border-color:#d1d5db; background:#fff;">Clear</button>
+        <button type="button" class="btn btn-primary" id="sigSaveBtn" style="background:var(--up-maroon); color:#fff; border-color:var(--up-maroon);">Use Signature</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const STORAGE_KEY = 'pgh_sagip_hts_2021_draft_v1';
+      const form = document.getElementById('htsForm');
+      const valBadge = document.getElementById('valBadge');
+      const valBadgeText = document.getElementById('valBadgeText');
+      const valDropdown = document.getElementById('valDropdown');
+      const valList = document.getElementById('valList');
+      const valSummaryCount = document.getElementById('valSummaryCount');
+      const toastEl = document.getElementById('toast');
+
+      function showToast(msg) {
+        toastEl.textContent = msg;
+        toastEl.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => toastEl.classList.remove('show'), 2600);
+      }
+
+      /* Custom Confirm Modal (no native alert/confirm) */
+      function openConfirm({ title, message, okText = 'Proceed', onOk }) {
+        const modal = document.getElementById('confirmModal');
+        document.getElementById('confirmTitle').textContent = title;
+        document.getElementById('confirmMessage').innerHTML = message;
+        const okBtn = document.getElementById('confirmOk');
+        okBtn.textContent = okText;
+
+        const close = () => {
+          modal.classList.remove('open');
+          okBtn.onclick = null;
+        };
+        document.getElementById('confirmClose').onclick = close;
+        document.getElementById('confirmCancel').onclick = close;
+        okBtn.onclick = () => {
+          close();
+          if (onOk) onOk();
+        };
+        modal.classList.add('open');
+      }
+
+      /* =========================
+         DATE, MIRROR & AGE HELPERS
+      ========================= */
+      let hasValidated = false;
+
+      // Strict calendar date validation (YYYY-MM-DD, leap-year safe)
+      function isValidDateStr(str) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(str)) return false;
+        const [y, m, d] = str.split('-').map(Number);
+        const dt = new Date(y, m - 1, d);
+        return dt.getFullYear() === y && dt.getMonth() === m - 1 && dt.getDate() === d;
+      }
+
+      function parseLocalDate(str) {
+        const [y, m, d] = str.split('-').map(Number);
+        return new Date(y, m - 1, d);
+      }
+
+      // Strict MM/YYYY check (01-12 month, 1950..current month/year)
+      function isValidMMYYYY(str) {
+        const match = /^(\d{2})\/(\d{4})$/.exec(str);
+        if (!match) return { valid: false, reason: 'Use MM/YYYY format.' };
+        const month = Number(match[1]);
+        const year = Number(match[2]);
+        const now = new Date();
+        if (month < 1 || month > 12) {
+          return { valid: false, reason: 'Month must be between 01 and 12.' };
+        }
+        if (year < 1950) {
+          return { valid: false, reason: 'Year must be 1950 or later.' };
+        }
+        if (year > now.getFullYear() || (year === now.getFullYear() && month > now.getMonth() + 1)) {
+          return { valid: false, reason: 'Date cannot be in the future.' };
+        }
+        return { valid: true };
+      }
+
+      // Sync Page 1 Case No. and Client Name to Page 2 header
+      function updateMirrors() {
+        const caseNo = document.getElementById('caseNumber').value.trim();
+        const first = document.getElementById('firstName').value.trim().toUpperCase();
+        const last = document.getElementById('lastName').value.trim().toUpperCase();
+        const fullName = [first, last].filter(Boolean).join(' ');
+
+        document.getElementById('mirrorCaseNo').textContent = caseNo || '_______';
+        document.getElementById('mirrorClientName').textContent = fullName || '____________________';
+      }
+
+      // Compute exact Age (years, and months if < 1 year old) from Birth Date
+      function computeAge() {
+        const bStr = document.getElementById('birthDate').value;
+        const tStr = document.getElementById('testDate').value;
+        const ageYearsEl = document.getElementById('ageYears');
+        const ageMonthsEl = document.getElementById('ageMonths');
+
+        if (!isValidDateStr(bStr)) {
+          ageYearsEl.value = '';
+          ageMonthsEl.value = '';
+          return;
+        }
+
+        const birth = parseLocalDate(bStr);
+        const now = new Date();
+        const ref = isValidDateStr(tStr)
+          ? parseLocalDate(tStr)
+          : new Date(now.getFullYear(), now.getMonth(), now.getDate());
+
+        if (birth > ref) {
+          ageYearsEl.value = '';
+          ageMonthsEl.value = '';
+          return;
+        }
+
+        let years = ref.getFullYear() - birth.getFullYear();
+        let months = ref.getMonth() - birth.getMonth();
+        if (ref.getDate() < birth.getDate()) {
+          months -= 1;
+        }
+        if (months < 0) {
+          years -= 1;
+          months += 12;
+        }
+
+        ageYearsEl.value = String(years);
+        ageMonthsEl.value = years < 1 ? String(Math.max(0, months)) : '';
+      }
+
+      /* =========================
+         CONDITIONAL FIELD LOGIC
+      ========================= */
+      function toggleField(el, enabled) {
+        if (!el) return;
+        el.disabled = !enabled;
+        if (!enabled) {
+          if (el.type === 'checkbox' || el.type === 'radio') el.checked = false;
+          else el.value = '';
+        }
+      }
+
+      function applyConditionalLogic() {
+        // PhilHealth / PhilSys waivers
+        toggleField(document.getElementById('philhealthNo'), !document.getElementById('noPhilhealth').checked);
+        toggleField(document.getElementById('philsysNo'), !document.getElementById('noPhilsys').checked);
+
+        // Gender identity & Nationality "Other"
+        toggleField(document.getElementById('genderOtherText'), document.getElementById('genderOtherCb').checked);
+        toggleField(document.getElementById('natOtherText'), document.getElementById('natOtherCb').checked);
+
+        // Pregnancy applies to female clients only
+        const isMale = document.getElementById('sexMale').checked;
+        const pregNo = document.getElementById('pregNo');
+        const pregYes = document.getElementById('pregYes');
+        pregNo.disabled = isMale;
+        pregYes.disabled = isMale;
+        if (isMale) {
+          pregNo.checked = false;
+          pregYes.checked = false;
+        }
+
+        // Employment status
+        toggleField(document.getElementById('currOccupation'), document.getElementById('workYes').checked);
+        toggleField(document.getElementById('prevOccupation'), document.getElementById('workNo').checked);
+
+        // Overseas work history
+        const overseasYes = document.getElementById('overseasYes').checked;
+        toggleField(document.getElementById('workedAbroadNo'), overseasYes);
+        toggleField(document.getElementById('workedAbroadYes'), overseasYes);
+        const workedAbroadYes = overseasYes && document.getElementById('workedAbroadYes').checked;
+        toggleField(document.getElementById('returnYear'), workedAbroadYes);
+        document.querySelectorAll('.overseas-detail').forEach(el => toggleField(el, workedAbroadYes));
+
+        // Page 2 risk history rows
+        document.querySelectorAll('tr[data-risk-row]').forEach(row => {
+          const yesCb = row.querySelector('.risk-yes');
+          const enabled = !!(yesCb && yesCb.checked);
+          row.querySelectorAll('.mmyyyy').forEach(inp => toggleField(inp, enabled));
+        });
+
+        // Reasons for testing "Other"
+        toggleField(document.getElementById('reasonOtherText'), document.getElementById('reasonOtherCb').checked);
+
+        // Previous HIV test details
+        const prevTestYes = document.getElementById('prevTestYes').checked;
+        document.querySelectorAll('.prev-test-detail').forEach(el => toggleField(el, prevTestYes));
+
+        // Clinical picture & WHO staging
+        toggleField(document.getElementById('clinSxDesc'), document.getElementById('clinSymp').checked);
+        const whoStage = document.getElementById('whoStage');
+        if (document.getElementById('noPhysicianCb').checked) {
+          whoStage.value = 'No physician';
+          whoStage.disabled = true;
+        } else {
+          whoStage.disabled = false;
+        }
+
+        // Mode of reach venue
+        toggleField(document.getElementById('mobileVenue'), document.getElementById('mobileHtsCb').checked);
+
+        // Refused vs Accepted HIV Testing
+        const refused = document.getElementById('refusedCb').checked;
+        const accepted = document.getElementById('acceptedCb').checked;
+        toggleField(document.getElementById('refusalReason'), refused);
+        document.querySelectorAll('.modality-cb').forEach(cb => toggleField(cb, accepted));
+
+        // Retest linkage
+        const retest = document.getElementById('retestCb').checked;
+        toggleField(document.getElementById('retestNum'), retest);
+        toggleField(document.getElementById('retestUnit'), retest);
+        toggleField(document.getElementById('retestDate'), retest);
+        if (retest && !document.getElementById('retestUnit').value) {
+          document.getElementById('retestUnit').value = 'Weeks';
+        }
+
+        // Other services & primary provider
+        toggleField(document.getElementById('condomsQty'), document.getElementById('condomsCb').checked);
+        toggleField(document.getElementById('lubesQty'), document.getElementById('lubesCb').checked);
+        toggleField(document.getElementById('otherSvcText'), document.getElementById('otherSvcCb').checked);
+        toggleField(document.getElementById('providerOtherText'), document.getElementById('providerOtherCb').checked);
+
+        // Copy current residence if checked
+        if (document.getElementById('sameAsCurrent').checked) {
+          document.getElementById('permCity').value = document.getElementById('currCity').value;
+          document.getElementById('permProv').value = document.getElementById('currProv').value;
+        }
+      }
+
+      /* =========================
+         VALIDATION ENGINE
+      ========================= */
+      function clearValidationStyles() {
+        form.querySelectorAll('.is-invalid, .is-warning, .is-valid, .group-invalid, .highlight-pulse').forEach(el => {
+          el.classList.remove('is-invalid', 'is-warning', 'is-valid', 'group-invalid', 'highlight-pulse');
+        });
+      }
+
+      function validateForm() {
+        hasValidated = true;
+        clearValidationStyles();
+        const issues = [];
+
+        const mark = (el, level, message, isGroup = false) => {
+          if (el) {
+            if (isGroup) el.classList.add('group-invalid');
+            else el.classList.add(level === 'error' ? 'is-invalid' : 'is-warning');
+          }
+          issues.push({ el, level, message });
+        };
+
+        const markValid = (el) => {
+          if (el && !el.disabled && el.value.trim()) el.classList.add('is-valid');
+        };
+
+        const now = new Date();
+        const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+        const currentYear = now.getFullYear();
+
+        // Case Number (7-digit required)
+        const caseNoEl = document.getElementById('caseNumber');
+        const caseNo = caseNoEl.value.trim();
+        if (!/^\d{7}$/.test(caseNo)) {
+          mark(caseNoEl, 'error', 'Case Number must be exactly 7 digits.');
+        } else {
+          markValid(caseNoEl);
+        }
+
+        // Consent check (warning if neither written nor verbal)
+        const sigImgVisible = document.getElementById('sigPreviewImg').style.display === 'block';
+        if (!document.getElementById('verbalConsent').checked &&
+            !document.getElementById('consentSignature').value.trim() &&
+            !sigImgVisible) {
+          mark(document.getElementById('consentSignature'), 'warning', 'Informed Consent: Provide signature or check Verbal Consent.');
+        }
+
+        // Test Date
+        const testDateEl = document.getElementById('testDate');
+        const testDateVal = testDateEl.value.trim();
+        let testDateObj = null;
+        if (!testDateVal || !isValidDateStr(testDateVal)) {
+          mark(testDateEl, 'error', 'Test Date is required and must be a valid calendar date.');
+        } else {
+          testDateObj = parseLocalDate(testDateVal);
+          if (testDateObj > today) {
+            mark(testDateEl, 'warning', 'Test Date is set in the future.');
+          } else {
+            markValid(testDateEl);
+          }
+        }
+
+        // PhilHealth (optional 12 digits when enrolled)
+        const phEl = document.getElementById('philhealthNo');
+        if (!phEl.disabled && phEl.value.trim()) {
+          if (!/^\d{12}$/.test(phEl.value.trim())) {
+            mark(phEl, 'error', 'PhilHealth Number must be 12 digits.');
+          } else {
+            markValid(phEl);
+          }
+        }
+
+        // PhilSys (optional 12 or 16 digits when provided)
+        const psEl = document.getElementById('philsysNo');
+        if (!psEl.disabled && psEl.value.trim()) {
+          if (!/^(\d{12}|\d{16})$/.test(psEl.value.trim())) {
+            mark(psEl, 'error', 'PhilSys Number must be 12 or 16 digits.');
+          } else {
+            markValid(psEl);
+          }
+        }
+
+        // First & Last Name (min 2 chars)
+        const fnEl = document.getElementById('firstName');
+        if (fnEl.value.trim().length < 2) {
+          mark(fnEl, 'error', 'First Name must be at least 2 characters long.');
+        } else {
+          markValid(fnEl);
+        }
+
+        const lnEl = document.getElementById('lastName');
+        if (lnEl.value.trim().length < 2) {
+          mark(lnEl, 'error', 'Last Name must be at least 2 characters long.');
+        } else {
+          markValid(lnEl);
+        }
+
+        // UIC 2-letter initials (optional, validated if entered)
+        ['motherFirst2', 'fatherFirst2'].forEach(id => {
+          const el = document.getElementById(id);
+          const v = el.value.trim().toUpperCase();
+          if (v && !/^[A-Z]{2}$/.test(v)) {
+            mark(el, 'error', `${id === 'motherFirst2' ? "Mother's" : "Father's"} first 2 letters must be exactly 2 alphabetic characters.`);
+          } else if (v) {
+            markValid(el);
+          }
+        });
+
+        // Birth Date (valid, >= 1900-01-01, <= today & <= Test Date)
+        const bdEl = document.getElementById('birthDate');
+        const bdVal = bdEl.value.trim();
+        if (!bdVal || !isValidDateStr(bdVal)) {
+          mark(bdEl, 'error', 'Birth Date is required and must be a valid calendar date.');
+        } else {
+          const bdObj = parseLocalDate(bdVal);
+          if (bdObj < new Date(1900, 0, 1)) {
+            mark(bdEl, 'error', 'Birth Date must be on or after 1900-01-01.');
+          } else if (bdObj > today) {
+            mark(bdEl, 'error', 'Birth Date cannot be in the future.');
+          } else if (testDateObj && bdObj > testDateObj) {
+            mark(bdEl, 'error', 'Birth Date cannot be later than Test Date.');
+          } else {
+            markValid(bdEl);
+          }
+        }
+
+        // Sex assigned at birth (required)
+        if (!document.querySelector('input[name="sex"]:checked')) {
+          mark(document.getElementById('sexGroup'), 'error', 'Sex (assigned at birth) must be selected.', true);
+        }
+
+        // Civil status (required)
+        if (!document.querySelector('input[name="civilStatus"]:checked')) {
+          mark(document.getElementById('civilStatusGroup'), 'error', 'Civil Status must be selected.', true);
+        }
+
+        // Contact numbers (optional, 7-15 digits when entered)
+        [['contactNumber', 'Client Contact Number'], ['facilityContact', 'Facility Contact Number']].forEach(([id, label]) => {
+          const el = document.getElementById(id);
+          const v = el.value.trim();
+          if (v) {
+            const digits = v.replace(/\D/g, '');
+            if (digits.length < 7 || digits.length > 15) {
+              mark(el, 'error', `${label} must contain 7 to 15 digits.`);
+            } else {
+              markValid(el);
+            }
+          }
+        });
+
+        // Email addresses (optional, strict format when entered)
+        const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+        [['emailAddress', 'Client Email'], ['facilityEmail', 'Facility Email']].forEach(([id, label]) => {
+          const el = document.getElementById(id);
+          const v = el.value.trim();
+          if (v) {
+            if (!emailRe.test(v)) mark(el, 'error', `${label} format is invalid.`);
+            else markValid(el);
+          }
+        });
+
+        // Conditional "Other / Specify" fields when enabled
+        [
+          ['genderOtherText', 'Gender identity specification is required when "Others" is checked.'],
+          ['natOtherText', 'Nationality specification is required when "Other" is checked.'],
+          ['reasonOtherText', 'Please specify the "Other" reason for HIV testing.'],
+          ['mobileVenue', 'Please specify the Mobile HTS/Outreach venue.'],
+          ['refusalReason', 'Please specify the reason for refusing HIV testing.'],
+          ['otherSvcText', 'Please specify the other services provided.'],
+          ['providerOtherText', 'Please specify the "Others" primary HTS provider.']
+        ].forEach(([id, msg]) => {
+          const el = document.getElementById(id);
+          if (!el.disabled && !el.value.trim()) {
+            mark(el, 'error', msg);
+          }
+        });
+
+        // Overseas return year & previous test year
+        const checkYear = (id, minYear, label) => {
+          const el = document.getElementById(id);
+          const v = el.value.trim();
+          if (!el.disabled && v) {
+            const y = Number(v);
+            if (!/^\d{4}$/.test(v) || y < minYear || y > currentYear) {
+              mark(el, 'error', `${label} must be a 4-digit year between ${minYear} and ${currentYear}.`);
+            } else {
+              markValid(el);
+            }
+          }
+        };
+        checkYear('returnYear', 1950, 'Overseas return year');
+        checkYear('prevTestYear', 1980, 'Previous HIV test year');
+
+        const ptMonth = document.getElementById('prevTestMonth');
+        const ptYear = document.getElementById('prevTestYear');
+        if (!ptMonth.disabled && ptMonth.value && /^\d{4}$/.test(ptYear.value.trim())) {
+          const y = Number(ptYear.value.trim());
+          const m = Number(ptMonth.value);
+          if (y === currentYear && m > now.getMonth() + 1) {
+            mark(ptMonth, 'error', 'Previous HIV test date cannot be in the future.');
+          }
+        }
+
+        // All enabled MM/YYYY risk dates
+        document.querySelectorAll('.mmyyyy').forEach(el => {
+          if (!el.disabled && el.value.trim()) {
+            const res = isValidMMYYYY(el.value.trim());
+            if (!res.valid) mark(el, 'error', `Risk date (${el.value.trim()}): ${res.reason}`);
+            else markValid(el);
+          }
+        });
+
+        // Retest suggested date
+        const retestDateEl = document.getElementById('retestDate');
+        if (!retestDateEl.disabled && retestDateEl.value.trim()) {
+          if (!isValidDateStr(retestDateEl.value.trim())) {
+            mark(retestDateEl, 'error', 'Suggested re-test date must be a valid calendar date.');
+          } else {
+            markValid(retestDateEl);
+          }
+        }
+
+        // Test kit expiration date
+        const expEl = document.getElementById('kitExpiry');
+        if (expEl.value.trim()) {
+          if (!isValidDateStr(expEl.value.trim())) {
+            mark(expEl, 'error', 'Test kit expiration date must be a valid calendar date.');
+          } else {
+            const expObj = parseLocalDate(expEl.value.trim());
+            const compareRef = testDateObj || today;
+            if (expObj < compareRef) {
+              mark(expEl, 'warning', 'Test kit appears expired relative to the Test Date.');
+            } else {
+              markValid(expEl);
+            }
+          }
+        }
+
+        // Non-negative integer checks
+        [
+          ['overseasYearsSpan', 1, 50, 'Overseas years span'],
+          ['retestNum', 1, 60, 'Re-testing interval'],
+          ['condomsQty', 0, 10000, 'Condoms distributed'],
+          ['lubesQty', 0, 10000, 'Lubricants distributed'],
+          ['kitQty', 0, 100, 'Number of test kits used']
+        ].forEach(([id, min, max, label]) => {
+          const el = document.getElementById(id);
+          if (!el.disabled && el.value.trim() !== '') {
+            const n = Number(el.value);
+            if (!Number.isInteger(n) || n < min || n > max) {
+              mark(el, 'error', `${label} must be a whole number (${min}–${max}).`);
+            }
+          }
+        });
+
+        // Warnings for common missing context
+        if (!document.getElementById('currCity').value.trim() || !document.getElementById('currProv').value.trim()) {
+          issues.push({
+            el: document.getElementById('currCity'),
+            level: 'warning',
+            message: 'Current Place of Residence (City/Province) is incomplete.'
+          });
+        }
+        if (document.getElementById('prevTestYes').checked && !document.querySelector('input[name="prevTestResult"]:checked')) {
+          issues.push({
+            el: document.getElementById('prevTestYes'),
+            level: 'warning',
+            message: 'Previous HIV Test is "Yes", but no previous result is selected.'
+          });
+        }
+
+        const errCount = issues.filter(i => i.level === 'error').length;
+        const warnCount = issues.filter(i => i.level === 'warning').length;
+
+        valBadge.classList.remove('has-errors', 'has-warnings');
+        if (errCount > 0) {
+          valBadge.classList.add('has-errors');
+          valBadgeText.textContent = `${errCount} Error${errCount > 1 ? 's' : ''}${warnCount ? `, ${warnCount} Warn` : ''}`;
+        } else if (warnCount > 0) {
+          valBadge.classList.add('has-warnings');
+          valBadgeText.textContent = `${warnCount} Warning${warnCount > 1 ? 's' : ''}`;
+        } else {
+          valBadgeText.textContent = 'All Valid';
+        }
+        valSummaryCount.textContent = String(issues.length);
+
+        valList.innerHTML = '';
+        if (issues.length === 0) {
+          const empty = document.createElement('div');
+          empty.className = 'val-empty';
+          empty.textContent = 'All validation checks passed. Ready to print/download PDF!';
+          valList.appendChild(empty);
+        } else {
+          issues.forEach(item => {
+            const row = document.createElement('div');
+            row.className = 'val-item';
+            const dot = document.createElement('span');
+            dot.className = `val-dot ${item.level}`;
+            const txt = document.createElement('span');
+            txt.textContent = item.message;
+            row.appendChild(dot);
+            row.appendChild(txt);
+            row.addEventListener('click', () => {
+              valDropdown.classList.remove('open');
+              valBadge.setAttribute('aria-expanded', 'false');
+              if (item.el) {
+                item.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                item.el.classList.remove('highlight-pulse');
+                void item.el.offsetWidth;
+                item.el.classList.add('highlight-pulse');
+                if (typeof item.el.focus === 'function') item.el.focus({ preventScroll: true });
+              }
+            });
+            valList.appendChild(row);
+          });
+        }
+
+        return { issues, errCount, warnCount };
+      }
+
+      /* =========================
+         TOOLBAR VALIDATION EVENTS
+      ========================= */
+      valBadge.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = valDropdown.classList.toggle('open');
+        valBadge.setAttribute('aria-expanded', String(isOpen));
+      });
+
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.validation-wrap')) {
+          valDropdown.classList.remove('open');
+          valBadge.setAttribute('aria-expanded', 'false');
+        }
+      });
+
+      document.getElementById('btnValidate').addEventListener('click', () => {
+        const { issues, errCount, warnCount } = validateForm();
+        if (issues.length > 0) {
+          valDropdown.classList.add('open');
+          valBadge.setAttribute('aria-expanded', 'true');
+          const first = issues.find(i => i.level === 'error') || issues[0];
+          if (first && first.el) {
+            first.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            first.el.classList.add('highlight-pulse');
+          }
+          showToast(`Found ${errCount} error(s) and ${warnCount} warning(s).`);
+        } else {
+          valDropdown.classList.remove('open');
+          valBadge.setAttribute('aria-expanded', 'false');
+          showToast('Form is valid and ready to print/download PDF.');
+        }
+      });
+
+      /* =========================
+         INPUT MASKS & MUTEX GROUPS
+      ========================= */
+      // Digits-only sanitization
+      ['caseNumber', 'philhealthNo', 'philsysNo', 'returnYear', 'prevTestYear'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          const cleaned = el.value.replace(/\D/g, '');
+          if (el.value !== cleaned) el.value = cleaned;
+        });
+      });
+
+      // Letters-only for 2-letter UIC fields
+      ['motherFirst2', 'fatherFirst2'].forEach(id => {
+        const el = document.getElementById(id);
+        el.addEventListener('input', () => {
+          const cleaned = el.value.replace(/[^a-zA-Z]/g, '').toUpperCase().slice(0, 2);
+          if (el.value !== cleaned) el.value = cleaned;
+        });
+      });
+
+      // MM/YYYY auto-slash masking
+      document.querySelectorAll('.mmyyyy').forEach(el => {
+        el.addEventListener('input', () => {
+          const digits = el.value.replace(/\D/g, '').slice(0, 6);
+          el.value = digits.length > 2 ? `${digits.slice(0, 2)}/${digits.slice(2)}` : digits;
+        });
+      });
+
+      // Mutually exclusive checkbox groups (data-mutex + risk rows + modality)
+      const enforceMutex = (container, selector) => {
+        if (!container) return;
+        const boxes = Array.from(container.querySelectorAll(selector));
+        boxes.forEach(cb => {
+          cb.addEventListener('change', () => {
+            if (cb.checked) {
+              boxes.forEach(other => {
+                if (other !== cb) other.checked = false;
+              });
+            }
+          });
+        });
+      };
+
+      document.querySelectorAll('[data-mutex]').forEach(group => {
+        const name = group.getAttribute('data-mutex');
+        enforceMutex(group, `input[type="checkbox"][name="${name}"]`);
+      });
+
+      document.querySelectorAll('tr[data-risk-row]').forEach(row => {
+        enforceMutex(row, 'input[type="checkbox"]');
+      });
+
+      enforceMutex(form, '.modality-cb');
+
+      // Keep "No physician" checkbox synced with WHO staging dropdown
+      document.getElementById('whoStage').addEventListener('change', (e) => {
+        if (e.target.value === 'No physician') {
+          document.getElementById('noPhysicianCb').checked = true;
+          applyConditionalLogic();
+        }
+      });
+
+      document.getElementById('noPhysicianCb').addEventListener('change', (e) => {
+        if (!e.target.checked && document.getElementById('whoStage').value === 'No physician') {
+          document.getElementById('whoStage').value = '';
+        }
+        applyConditionalLogic();
+      });
+
+      // Uncheck "Same as current" if user manually edits Permanent Residence
+      ['permCity', 'permProv'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          document.getElementById('sameAsCurrent').checked = false;
+        });
+      });
+
+      /* =========================
+         PRINT / DOWNLOAD PDF
+      ========================= */
+      function syncPrintEmptyStates() {
+        form.querySelectorAll('input[type="date"]').forEach(el => {
+          el.classList.toggle('date-empty', !el.value);
+        });
+        form.querySelectorAll('select').forEach(el => {
+          el.classList.toggle('select-empty', !el.value);
+        });
+      }
+
+      window.addEventListener('beforeprint', syncPrintEmptyStates);
+
+      document.getElementById('btnPrint').addEventListener('click', () => {
+        const triggerPrint = () => {
+          syncPrintEmptyStates();
+          showToast('Print Tip: Letter • Margins: None • Scale: 100% • Two-sided (Long edge) • Background graphics ON.');
+          setTimeout(() => window.print(), 250);
+        };
+
+        const { errCount, warnCount } = validateForm();
+        if (errCount > 0 || warnCount > 0) {
+          openConfirm({
+            title: 'Validation Issues Found',
+            message: `There are <strong>${errCount} error(s)</strong> and <strong>${warnCount} warning(s)</strong> in the form.<br/><br/>Do you want to proceed to <strong>Print / Download PDF</strong> anyway? (Validation highlights will be hidden on the printed sheet.)`,
+            okText: 'Print / Download PDF',
+            onOk: triggerPrint
+          });
+        } else {
+          triggerPrint();
+        }
+      });
+
+      /* =========================
+         DRAW SIGNATURE MODAL
+      ========================= */
+      const sigModal = document.getElementById('sigModal');
+      const sigCanvas = document.getElementById('sigCanvas');
+      const ctx = sigCanvas.getContext('2d');
+      let drawing = false;
+
+      function getPos(e) {
+        const rect = sigCanvas.getBoundingClientRect();
+        const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+        const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+        return {
+          x: (clientX - rect.left) * (sigCanvas.width / rect.width),
+          y: (clientY - rect.top) * (sigCanvas.height / rect.height)
+        };
+      }
+
+      const startDraw = (e) => {
+        drawing = true;
+        const p = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(p.x, p.y);
+      };
+      const moveDraw = (e) => {
+        if (!drawing) return;
+        e.preventDefault();
+        const p = getPos(e);
+        ctx.lineWidth = 2.2;
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#111827';
+        ctx.lineTo(p.x, p.y);
+        ctx.stroke();
+      };
+      const endDraw = () => { drawing = false; };
+
+      sigCanvas.addEventListener('mousedown', startDraw);
+      sigCanvas.addEventListener('mousemove', moveDraw);
+      window.addEventListener('mouseup', endDraw);
+      sigCanvas.addEventListener('touchstart', startDraw, { passive: false });
+      sigCanvas.addEventListener('touchmove', moveDraw, { passive: false });
+      sigCanvas.addEventListener('touchend', endDraw);
+
+      document.getElementById('btnOpenSig').addEventListener('click', () => sigModal.classList.add('open'));
+      document.getElementById('sigClose').addEventListener('click', () => sigModal.classList.remove('open'));
+      document.getElementById('sigClearBtn').addEventListener('click', () => ctx.clearRect(0, 0, sigCanvas.width, sigCanvas.height));
+      document.getElementById('sigSaveBtn').addEventListener('click', () => {
+        const dataUrl = sigCanvas.toDataURL('image/png');
+        const img = document.getElementById('sigPreviewImg');
+        img.src = dataUrl;
+        img.style.display = 'block';
+        sigModal.classList.remove('open');
+        showToast('Signature attached.');
+      });
+
+      /* =========================
+         LOCAL STORAGE AUTO-SAVE
+      ========================= */
+      function saveDraft() {
+        try {
+          const data = {};
+          form.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.type === 'file' || (!el.name && !el.id)) return;
+            const key = el.type === 'checkbox'
+              ? (el.name ? `${el.name}::${el.value}` : el.id)
+              : (el.id || el.name);
+            data[key] = el.type === 'checkbox' ? el.checked : el.value;
+          });
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        } catch (e) {}
+      }
+
+      function loadDraft() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          const data = JSON.parse(raw);
+          form.querySelectorAll('input, select, textarea').forEach(el => {
+            if (el.type === 'file' || (!el.name && !el.id)) return;
+            const key = el.type === 'checkbox'
+              ? (el.name ? `${el.name}::${el.value}` : el.id)
+              : (el.id || el.name);
+            if (!Object.prototype.hasOwnProperty.call(data, key)) return;
+            if (el.type === 'checkbox') el.checked = Boolean(data[key]);
+            else el.value = data[key];
+          });
+        } catch (e) {}
+      }
+
+      form.addEventListener('input', () => {
+        applyConditionalLogic();
+        computeAge();
+        updateMirrors();
+        syncPrintEmptyStates();
+        saveDraft();
+        if (hasValidated) validateForm();
+      });
+      form.addEventListener('change', () => {
+        applyConditionalLogic();
+        computeAge();
+        updateMirrors();
+        syncPrintEmptyStates();
+        saveDraft();
+        if (hasValidated) validateForm();
+      });
+
+      /* =========================
+         CLEAR FORM
+      ========================= */
+      document.getElementById('btnClear').addEventListener('click', () => {
+        openConfirm({
+          title: 'Clear All Form Fields',
+          message: 'Are you sure you want to clear all entered data and remove the saved draft?',
+          okText: 'Clear Form',
+          onOk: () => {
+            form.reset();
+            localStorage.removeItem(STORAGE_KEY);
+            document.getElementById('sigPreviewImg').style.display = 'none';
+            document.getElementById('sigPreviewImg').src = '';
+            clearValidationStyles();
+            hasValidated = false;
+            applyConditionalLogic();
+            computeAge();
+            updateMirrors();
+            syncPrintEmptyStates();
+            valBadge.classList.remove('has-errors', 'has-warnings');
+            valBadgeText.textContent = 'Ready';
+            valSummaryCount.textContent = '0';
+            valList.innerHTML = '<div class="val-empty">Click "Validate Form" to check all fields.</div>';
+            showToast('Form cleared.');
+          }
+        });
+      });
+
+      // Initialize on load
+      loadDraft();
+      applyConditionalLogic();
+      computeAge();
+      updateMirrors();
+      syncPrintEmptyStates();
+    })();
+  </script>
+</body>
+</html>
